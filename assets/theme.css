@@ -35,6 +35,17 @@
 .article-body a.post-cta-btn::after{content:"\2192";margin-left:.5em;}
 .article-body a.post-cta-btn:hover,.article-body a.post-cta-btn:focus-visible{background:transparent;color:var(--white);}
 
+/* Componente: aviso em tag verde no começo dos textos de opinião sobre livro (marcador [AVISO] ou [AVISO: texto]) — ver Governança Blog.
+   Pílula --green com texto branco, pequena, fora do fluxo do texto. */
+.article-body .post-aviso{display:inline-block;max-width:100%;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;line-height:1.5;color:var(--white);background:var(--green);border-radius:50px;padding:.4rem 1.05rem;margin:0 0 1.6rem;}
+.article-body .post-aviso strong{font-weight:700;}
+
+/* Componente: mini-ficha do livro (marcador [FICHA: nota | formato | páginas ou duração]) — opção A aprovada; ver Governança Blog.
+   Pílulas pequenas com borda cinza, logo abaixo do título do livro. .ficha-sr é só para leitor de tela. */
+.article-body .book-ficha{margin:.1rem 0 .8rem;line-height:1.9;}
+.article-body .book-ficha > span{display:inline-block;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;line-height:1.4;color:var(--text);border:1px solid var(--border);border-radius:50px;padding:.16rem .65rem;margin-right:.35rem;}
+.article-body .book-ficha .ficha-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
 /* Texto em negrito verde dentro de um parágrafo comum (sem ser o componente de livro) */
 .article-body strong.text-accent{color:var(--green-dark);}
 
@@ -333,4 +344,4 @@
 body.cc-open .back-to-top { bottom: 6.4rem; }
 @media (max-width:600px){
   body.cc-open .back-to-top { bottom: 5.6rem; }
-}
+                             }
