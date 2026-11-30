@@ -67,6 +67,16 @@
  *        [CHAMADA: Título | Texto curto | Texto do botão | /vesiuol/desafio/]
  *    O link precisa começar com "/" ou "https://". Visual em assets/theme.css (.post-cta).
  *    Sem a linha [CAPA: ...], o [LIVRO: ...] sai exatamente como sempre.
+ *  - Mini-ficha do livro (nota, formato, páginas ou duração) — para qualquer post de opinião sobre livro,
+ *    não só do Desafio. Um parágrafo próprio, logo abaixo do [LIVRO: ...] (antes ou depois do [CAPA: ...]),
+ *    com 1 a 3 partes separadas por "|". Número puro (ex.: 4,5) ganha uma estrela na frente:
+ *        [FICHA: 4,5 | Livro físico | 320 páginas]
+ *        [FICHA: Sem nota | Audiolivro | 5h22]
+ *    Visual em assets/theme.css (.book-ficha). Sem a linha [FICHA: ...], nada muda.
+ *  - Aviso em tag verde, para textos de opinião sobre livro. Um parágrafo próprio, normalmente no começo:
+ *        [AVISO]                      → usa o texto padrão (AVISO_PADRAO, logo abaixo)
+ *        [AVISO: texto personalizado] → usa o texto escrito. O "Aviso:" em negrito entra sozinho.
+ *    Visual em assets/theme.css (.post-aviso). Não entra na descrição automática nem na contagem de leitura.
  *  - Rode primeiro manualmente (workflow_dispatch) e confira o resultado antes
  *    de confiar no agendamento automático.
  */
@@ -77,6 +87,9 @@ const path = require('path');
 const NOTION_TOKEN = process.env.NOTION_TOKEN;
 const NOTION_BLOG_DB_ID = process.env.NOTION_BLOG_DB_ID;
 const NOTION_VERSION = '2022-06-28';
+
+// Texto padrão do marcador [AVISO] (sem texto personalizado). O "Aviso:" em negrito é colocado pelo gerador.
+const AVISO_PADRAO = 'aqui se encontra opinião sincera. Nenhuma, mas nenhuma, resenha crítica.';
 
 const REPO_ROOT = path.join(__dirname, '..');
 const BLOG_DIR = path.join(REPO_ROOT, 'blog');
@@ -251,6 +264,19 @@ async function fetchAllBlocks(blockId) {
   return blocks;
 }
 
+// Mini-ficha do livro: "4,5 | Livro físico | 320 páginas" → pílulas. Número puro ganha estrela.
+function fichaToHtml(raw) {
+  const parts = raw.split('|').map((p) => p.trim()).filter(Boolean).slice(0, 3);
+  if (!parts.length) return '';
+  const pills = parts.map((p) => {
+    if (/^\d+([.,]\d+)?$/.test(p)) {
+      return `<span><span aria-hidden="true">★ </span><span class="ficha-sr">Nota </span>${escapeHtml(p)}</span>`;
+    }
+    return `<span>${escapeHtml(p)}</span>`;
+  });
+  return `<p class="book-ficha">${pills.join(' ')}</p>\n`;
+}
+
 // --- 2. Converter blocos do Notion em HTML do corpo do artigo ---------------
 
 function blocksToArticle(blocks, tags) {
@@ -296,16 +322,27 @@ function blocksToArticle(blocks, tags) {
           : `<span class="book-country">${escapeHtml(country)}</span>`;
         // Capa opcional: [CAPA: https://...] no parágrafo seguinte (parágrafos vazios no meio são ignorados)
         closeEntry();
+        // Também opcional: [FICHA: ...] (mini-ficha). [CAPA] e [FICHA] podem vir em qualquer ordem.
         let coverUrl = '';
+        let fichaHtml = '';
         for (let j = i + 1; j < blocks.length; j++) {
           const nb = blocks[j];
           if (nb.type !== 'paragraph') break;
           const nt = getPlainText(nb.paragraph.rich_text).trim();
           if (!nt) continue;
-          const capaMatch = nt.match(/^\[CAPA:\s*(https:\/\/[^\]\s]+)\]$/i);
+          const capaMatch = !coverUrl && nt.match(/^\[CAPA:\s*(https:\/\/[^\]\s]+)\]$/i);
           if (capaMatch) {
             coverUrl = capaMatch[1];
             i = j;
+            continue;
+          }
+          const fichaMatch = !fichaHtml && nt.match(/^\[FICHA:\s*([^\]]+)\]$/i);
+          if (fichaMatch) {
+            fichaHtml = fichaToHtml(fichaMatch[1]);
+            if (fichaHtml) {
+              i = j;
+              continue;
+            }
           }
           break;
         }
@@ -314,6 +351,7 @@ function blocksToArticle(blocks, tags) {
           html += `<div class="book-entry">\n<img class="book-entry-cover" src="${escapeHtml(coverUrl)}" alt="Capa do livro ${escapeHtml(bookTitle)}, de ${escapeHtml(author)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">\n`;
         }
         html += `<p class="book-subhead">${countryHtml}: <strong>${escapeHtml(bookTitle)}</strong><span class="book-author">${escapeHtml(author)}</span></p>\n`;
+        html += fichaHtml;
         continue;
       }
       const chamadaMatch = text.match(/^\[CHAMADA:\s*([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|\s*([^\s|\]]+)\s*\]$/i);
@@ -333,6 +371,21 @@ function blocksToArticle(blocks, tags) {
       }
       if (/^\[CAPA:/i.test(text)) {
         console.warn(`AVISO: "${text.slice(0, 60)}" ignorado — [CAPA: ...] precisa vir logo abaixo de um [LIVRO: ...].`);
+        continue;
+      }
+      const avisoMatch = text.match(/^\[AVISO(?::\s*([^\]]*))?\]$/i);
+      if (avisoMatch) {
+        closeEntry();
+        const avisoTexto = (avisoMatch[1] || '').trim() || AVISO_PADRAO;
+        html += `<p class="post-aviso"><strong>Aviso:</strong> ${escapeHtml(avisoTexto)}</p>\n`;
+        continue;
+      }
+      if (/^\[AVISO/i.test(text)) {
+        console.warn(`AVISO: "${text.slice(0, 60)}" ignorado — o formato é [AVISO] ou [AVISO: texto].`);
+        continue;
+      }
+      if (/^\[FICHA:/i.test(text)) {
+        console.warn(`AVISO: "${text.slice(0, 60)}" ignorado — [FICHA: ...] precisa vir logo abaixo de um [LIVRO: ...] (ou do [CAPA: ...]) e ter pelo menos 1 parte.`);
         continue;
       }
       const imgMatch = text.match(/^\[IMAGEM:\s*([^\]]+)\]$/i);
