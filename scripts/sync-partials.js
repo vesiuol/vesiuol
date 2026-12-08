@@ -8,6 +8,12 @@
 // (mesmo padrão dos outros workflows do projeto) ou manualmente com:
 //   node scripts/sync-partials.js
 //
+// Desde 2026-12-04 também injeta partials/head-icons.html entre <!-- ICONS:START --> e
+// <!-- ICONS:END --> (favicons e apple-touch-icon no <head>). Páginas que ainda não têm os
+// marcadores são migradas sozinhas na primeira execução: o script troca as linhas antigas
+// <link rel="icon"> + <link rel="apple-touch-icon"> pelo bloco com marcadores. Páginas novas
+// herdam os marcadores do post-modelo usado pelo generate-blog-posts.js.
+//
 // NÃO edite o <nav> ou <footer> dentro das páginas finais — edite sempre
 // partials/nav.html e partials/footer.html, e rode este script (ou dê push,
 // que a Action roda sozinha).
@@ -120,6 +126,22 @@ function injetar(conteudo, marcadorInicio, marcadorFim, novoTrecho) {
   return `${antes}\n${novoTrecho}\n${depois}`;
 }
 
+// Injeta os ícones do <head>. Se a página ainda não tem os marcadores ICONS, migra o bloco
+// antigo (<link rel="icon"> seguido de <link rel="apple-touch-icon">) para o formato com marcadores.
+const ICONS_INICIO = "<!-- ICONS:START -->";
+const ICONS_FIM = "<!-- ICONS:END -->";
+const ICONS_LEGADO = /<link rel="icon"[^>]*>\s*<link rel="apple-touch-icon"[^>]*>/;
+
+function injetarIcones(conteudo, iconsTemplate) {
+  if (conteudo.includes(ICONS_INICIO) && conteudo.includes(ICONS_FIM)) {
+    return injetar(conteudo, ICONS_INICIO, ICONS_FIM, iconsTemplate);
+  }
+  if (!ICONS_LEGADO.test(conteudo)) {
+    throw new Error("sem marcadores ICONS e sem as linhas antigas de favicon para migrar");
+  }
+  return conteudo.replace(ICONS_LEGADO, () => `${ICONS_INICIO}\n${iconsTemplate}\n${ICONS_FIM}`);
+}
+
 const BASE_URL = "https://vesiuol.github.io/vesiuol/";
 
 function urlDaPagina(file) {
@@ -186,6 +208,7 @@ function main() {
   const footerTemplate = fs.readFileSync(path.join(ROOT, "partials/footer.html"), "utf8").trim();
   const gtmHeadTemplate = fs.readFileSync(path.join(ROOT, "partials/gtm-head.html"), "utf8").trim();
   const gtmBodyTemplate = fs.readFileSync(path.join(ROOT, "partials/gtm-body.html"), "utf8").trim();
+  const iconsTemplate = fs.readFileSync(path.join(ROOT, "partials/head-icons.html"), "utf8").trim();
 
   const todasAsPaginas = [...PAGES, ...descobrirPostsDoBlog()];
 
@@ -211,6 +234,8 @@ function main() {
 
       conteudo = injetar(conteudo, "<!-- GTM:HEAD:START -->", "<!-- GTM:HEAD:END -->", gtmHeadTemplate);
       conteudo = injetar(conteudo, "<!-- GTM:BODY:START -->", "<!-- GTM:BODY:END -->", gtmBodyTemplate);
+
+      conteudo = injetarIcones(conteudo, iconsTemplate);
     } catch (e) {
       comErro.push(`${page.file}: ${e.message}`);
       continue;
