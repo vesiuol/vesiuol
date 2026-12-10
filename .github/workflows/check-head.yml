@@ -1,0 +1,26 @@
+name: Conferir head das páginas (canonical, OG, ícones, GA4/GTM)
+
+on:
+  schedule:
+    - cron: '45 13 * * *'   # todo dia às 13h45 UTC, depois dos workflows de dados
+  workflow_dispatch:         # permite rodar manualmente pelo botão
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'partials/**'
+      - 'scripts/check-head.js'
+      - '.github/workflows/check-head.yml'
+
+permissions:
+  contents: read             # só lê o repositório — nunca commita nada
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/check-head.js   # relatório na aba "Summary"; fica vermelho se houver erro
