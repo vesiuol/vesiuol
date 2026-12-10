@@ -1,0 +1,26 @@
+name: Conferir JavaScript, JSON e arquivos cortados
+
+on:
+  schedule:
+    - cron: '50 13 * * *'   # todo dia às 13h50 UTC, depois dos workflows de dados
+  workflow_dispatch:         # permite rodar manualmente pelo botão
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - 'data/**'
+      - '.github/workflows/check-js.yml'
+
+permissions:
+  contents: read             # só lê o repositório — nunca commita nada
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/check-js.js   # relatório na aba "Summary"; fica vermelho se houver erro
