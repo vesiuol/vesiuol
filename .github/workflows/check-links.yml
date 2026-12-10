@@ -1,0 +1,26 @@
+name: Conferir links e imagens quebrados
+
+on:
+  schedule:
+    - cron: '0 14 * * 1'    # toda segunda às 14h UTC (links externos mudam devagar)
+  workflow_dispatch:         # permite rodar manualmente pelo botão
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'assets/**'
+      - 'scripts/check-links.js'
+      - '.github/workflows/check-links.yml'
+
+permissions:
+  contents: read             # só lê o repositório — nunca commita nada
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/check-links.js   # interno quebrado = vermelho; externo fora do ar = só aviso
