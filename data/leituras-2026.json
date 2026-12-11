@@ -781,7 +781,7 @@
   },
   {
     "_col0": "",
-    "Capa do livro": "",
+    "Capa do livro": "https://m.media-amazon.com/images/I/51XDS+D8P5L._AC_AIweblab1392912,T2_FMavif_SF511.5,783.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
     "Título": "Mika na vida real",
     "Páginas": "368",
     "Horas": "0:00:00",
@@ -803,7 +803,7 @@
     "Diversidade etnica/racial": "FALSE",
     "#OwnVoices?": "FALSE",
     "NOTA": "",
-    "LIDO": "NÃO LIDO"
+    "LIDO": "LENDO"
   },
   {
     "_col0": "",
@@ -1192,8 +1192,8 @@
     "Protagonista LGBTQ+": "FALSE",
     "Diversidade etnica/racial": "FALSE",
     "#OwnVoices?": "FALSE",
-    "NOTA": "",
-    "LIDO": "LENDO"
+    "NOTA": "4",
+    "LIDO": "LIDO"
   },
   {
     "_col0": "",
@@ -1479,6 +1479,6 @@
     "Diversidade etnica/racial": "(resumo)",
     "#OwnVoices?": "(resumo)",
     "NOTA": "(gráfico)",
-    "LIDO": "51"
+    "LIDO": "52"
   }
 ]
