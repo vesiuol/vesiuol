@@ -586,7 +586,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <ul id="nav-menu">
     <li><a href="/vesiuol/">Início</a></li>
     <li><a href="/vesiuol/estante/">Estante</a></li>
-    <li><a href="/vesiuol/historico/" class="active" aria-current="page">Histórico</a></li>
+    <li class="nav-dropdown">
+      <a href="/vesiuol/historico/" class="active" aria-current="page" onclick="if(window.innerWidth<=600){const li=this.closest('li');if(!li.classList.contains('submenu-open')){event.preventDefault();li.classList.add('submenu-open');li.querySelector('.nav-caret').setAttribute('aria-expanded','true');}}">Histórico</a><button class="nav-caret" type="button" aria-label="Abrir submenu de Histórico" aria-expanded="false" onclick="const li=this.closest('li');const open=li.classList.toggle('submenu-open');this.setAttribute('aria-expanded',open);event.stopPropagation();">▾</button>
+      <ul class="nav-submenu">
+        <li><a href="/vesiuol/historico/" class="active">Visão geral</a></li>
+        <li><a href="/vesiuol/2026/">2026</a></li>
+      </ul>
+    </li>
     <li><a href="/vesiuol/desafio/">Desafio</a></li>
     <li><a href="/vesiuol/blog/">Blog</a></li>
     <li><a href="/vesiuol/sobre/">Sobre</a></li>
