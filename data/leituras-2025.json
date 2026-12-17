@@ -49,6 +49,30 @@
   },
   {
     "_col0": "",
+    "Título": "Estranhos a nós mesmos: Histórias de mentes instáveis",
+    "Páginas": "304",
+    "Gênero": "Não ficção",
+    "Faixa etária": "Adulto",
+    "Formato": "Paperback",
+    "Editora": "Record",
+    "Idioma": "Português",
+    "Série ou único?": "Livro único",
+    "Por que li?": "Diversão",
+    "Origem do livro?": "Estava na estante",
+    "Como conheci?": "Outro",
+    "Nome": "Rachel Aviv",
+    "País": "EUA",
+    "Cor": "Branco",
+    "Se identifica como...": "Feminino",
+    "Primeira vez lendo autore": "TRUE",
+    "Protagonista LGBTQ+": "FALSE",
+    "Diversidade etnica/racial": "TRUE",
+    "#OwnVoices?": "FALSE",
+    "NOTA": "4",
+    "LIDO": "LIDO"
+  },
+  {
+    "_col0": "",
     "Título": "As lágrimas da girafa",
     "Páginas": "232",
     "Gênero": "Investigação",
@@ -133,7 +157,7 @@
     "Origem do livro?": "Estava na estante",
     "Como conheci?": "Outro",
     "Nome": "Kacen Callender",
-    "País": "Ilhas Virgens",
+    "País": "Ilhas Virgens Americanas",
     "Cor": "Negro",
     "Se identifica como...": "Não binário",
     "Primeira vez lendo autore": "TRUE",
@@ -301,7 +325,7 @@
     "Origem do livro?": "Estava na estante",
     "Como conheci?": "Já conhecia autore",
     "Nome": "Svetlana Alexievich",
-    "País": "Bielorrússia",
+    "País": "Bielorússia",
     "Cor": "Branco",
     "Se identifica como...": "Feminino",
     "Primeira vez lendo autore": "FALSE",
@@ -477,6 +501,6 @@
     "Diversidade etnica/racial": "(resumo)",
     "#OwnVoices?": "(resumo)",
     "NOTA": "",
-    "LIDO": "19"
+    "LIDO": "20"
   }
 ]
