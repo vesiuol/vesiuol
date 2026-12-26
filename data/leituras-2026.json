@@ -79,7 +79,7 @@
   },
   {
     "_col0": "",
-    "Capa do livro": "",
+    "Capa do livro": "https://m.media-amazon.com/images/I/41ciCpkwc0L._SY466_.jpg",
     "Título": "Impostora",
     "Páginas": "352",
     "Horas": "0:00:00",
@@ -101,7 +101,7 @@
     "Diversidade etnica/racial": "TRUE",
     "#OwnVoices?": "TRUE",
     "NOTA": "",
-    "LIDO": "NÃO LIDO"
+    "LIDO": "LENDO"
   },
   {
     "_col0": "",
@@ -126,8 +126,8 @@
     "Protagonista LGBTQ+": "FALSE",
     "Diversidade etnica/racial": "FALSE",
     "#OwnVoices?": "FALSE",
-    "NOTA": "",
-    "LIDO": "LENDO"
+    "NOTA": "4,5",
+    "LIDO": "LIDO"
   },
   {
     "_col0": "",
@@ -825,11 +825,11 @@
     "Cor": "Asiático",
     "Se identifica como...": "Feminino",
     "Primeira vez lendo autore": "TRUE",
-    "Protagonista LGBTQ+": "FALSE",
-    "Diversidade etnica/racial": "FALSE",
+    "Protagonista LGBTQ+": "TRUE",
+    "Diversidade etnica/racial": "TRUE",
     "#OwnVoices?": "FALSE",
-    "NOTA": "",
-    "LIDO": "LENDO"
+    "NOTA": "3,5",
+    "LIDO": "LIDO"
   },
   {
     "_col0": "",
@@ -1479,6 +1479,6 @@
     "Diversidade etnica/racial": "(resumo)",
     "#OwnVoices?": "(resumo)",
     "NOTA": "(gráfico)",
-    "LIDO": "53"
+    "LIDO": "55"
   }
 ]
