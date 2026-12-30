@@ -88,30 +88,31 @@ function buildNav(navTemplate, page) {
   return html;
 }
 
-function dataAtualizacaoDoArquivo(relFile) {
-  // Pergunta ao Git a data do último commit que de fato alterou este arquivo.
-  // Se o arquivo for novo (ainda sem commit) ou o comando falhar, cai para a
-  // data de hoje, para nunca gerar uma página sem data.
-  try {
-    const iso = execSync(`git log -1 --format=%cd --date=short -- "${relFile}"`, {
-      cwd: ROOT,
-      encoding: "utf8",
-    }).trim();
-    if (!iso) return dataDeHoje();
-    const [ano, mes, dia] = iso.split("-").map(Number);
-    return `${String(dia).padStart(2, "0")} de ${MESES[mes - 1]} de ${ano}`;
-  } catch {
-    return dataDeHoje();
+// Data (AAAA-MM-DD) do último commit que mudou o CONTEÚDO do arquivo. Commits que só
+// trocaram a data do rodapé são ignorados, para a data não andar sozinha.
+function dataDoUltimoConteudo(relFile) {
+  const git = (cmd) => execSync(cmd, { cwd: ROOT, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+  const commits = git(`git log --format="%H %cd" --date=short -- "${relFile}"`).trim().split("\n").filter(Boolean);
+  for (const linha of commits) {
+    const [hash, data] = linha.split(" ");
+    const mudouConteudo = git(`git show --format= --unified=0 ${hash} -- "${relFile}"`)
+      .split("\n")
+      .some((l) => /^[+-](?![+-]{2} )/.test(l) && !l.includes('id="data-atualizacao"'));
+    if (mudouConteudo) return data;
   }
+  return null;
 }
 
-function dataDeHoje() {
-  const d = new Date();
-  return `${String(d.getDate()).padStart(2, "0")} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+function dataPorExtenso(iso) {
+  const [ano, mes, dia] = iso.split("-").map(Number);
+  return `${String(dia).padStart(2, "0")} de ${MESES[mes - 1]} de ${ano}`;
 }
 
-function buildFooter(footerTemplate, relFile) {
-  const data = dataAtualizacaoDoArquivo(relFile);
+function semData(html) {
+  return html.replace(/(id="data-atualizacao">)[^<]*/, "$1");
+}
+
+function buildFooter(footerTemplate, data) {
   return footerTemplate.replace("{{DATA_ATUALIZACAO}}", data);
 }
 
@@ -155,14 +156,19 @@ function hojeIso() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-// Data (AAAA-MM-DD) da última alteração do arquivo: hoje se ele está modificado
-// e ainda sem commit; senão, a data do último commit que o alterou.
+// Data (AAAA-MM-DD) da última alteração do conteúdo: hoje se o arquivo tem mudança
+// (fora a data do rodapé) ainda sem commit; senão, a do último commit de conteúdo.
 function dataIsoDoArquivo(relFile) {
   try {
-    const sujo = execSync(`git status --porcelain -- "${relFile}"`, { cwd: ROOT, encoding: "utf8" }).trim();
-    if (sujo) return hojeIso();
-    const iso = execSync(`git log -1 --format=%cd --date=short -- "${relFile}"`, { cwd: ROOT, encoding: "utf8" }).trim();
-    return iso || hojeIso();
+    let anterior = "";
+    try {
+      anterior = execSync(`git show "HEAD:${relFile}"`, { cwd: ROOT, encoding: "utf8", maxBuffer: 50 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+    } catch {
+      return hojeIso(); // arquivo novo, ainda sem commit
+    }
+    const atual = fs.readFileSync(path.join(ROOT, relFile), "utf8");
+    if (semData(atual) !== semData(anterior)) return hojeIso();
+    return dataDoUltimoConteudo(relFile) || hojeIso();
   } catch {
     return hojeIso();
   }
@@ -229,7 +235,8 @@ function main() {
       const nav = buildNav(navTemplate, page);
       conteudo = injetar(conteudo, "<!-- NAV:START -->", "<!-- NAV:END -->", nav);
 
-      const footer = buildFooter(footerTemplate, page.file);
+      // A data entra provisória; a definitiva é calculada depois de todas as injeções.
+      const footer = buildFooter(footerTemplate, "");
       conteudo = injetar(conteudo, "<!-- FOOTER:START -->", "<!-- FOOTER:END -->", footer);
 
       conteudo = injetar(conteudo, "<!-- GTM:HEAD:START -->", "<!-- GTM:HEAD:END -->", gtmHeadTemplate);
@@ -241,8 +248,13 @@ function main() {
       continue;
     }
 
+    // Grava primeiro para comparar o conteúdo novo com o último commit.
+    fs.writeFileSync(filePath, conteudo, "utf8");
+    const data = dataPorExtenso(dataIsoDoArquivo(page.file));
+    conteudo = conteudo.replace(/(id="data-atualizacao">)[^<]*/, `$1${data}`);
+    fs.writeFileSync(filePath, conteudo, "utf8");
+
     if (conteudo !== original) {
-      fs.writeFileSync(filePath, conteudo, "utf8");
       alterados++;
       console.log(`✓ ${page.file}`);
     } else {
