@@ -89,7 +89,7 @@ const NOTION_BLOG_DB_ID = process.env.NOTION_BLOG_DB_ID;
 const NOTION_VERSION = '2022-06-28';
 
 // Texto padrão do marcador [AVISO] (sem texto personalizado). O "Aviso:" em negrito é colocado pelo gerador.
-const AVISO_PADRAO = 'aqui se encontra opinião sincera. Nenhuma, mas nenhuma, resenha crítica.';
+const AVISO_PADRAO = 'aqui se encontra uma opinião sincera, mas nenhuma resenha crítica.';
 
 const REPO_ROOT = path.join(__dirname, '..');
 const BLOG_DIR = path.join(REPO_ROOT, 'blog');
