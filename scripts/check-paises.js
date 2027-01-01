@@ -103,6 +103,8 @@ fonte('Estante (estante.json)', estante && estante.map(r => r['País'] || ''));
 });
 const hist = lerJson('historico-visao-geral.json');
 fonte('Histórico (visão geral)', hist && hist.map(r => r['Países'] || ''));
+const csv27 = lerCsv('2027.csv');
+fonte('2027.csv', csv27 && csv27.map(r => r['País'] || ''));
 const csv26 = lerCsv('2026.csv');
 fonte('2026.csv', csv26 && csv26.map(r => r['País'] || ''));
 
