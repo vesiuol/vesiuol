@@ -16,7 +16,7 @@ function norm(s) {
     .replace(/[^\w\s]/g, '');
 }
 
-// Carrega Estante + Leituras (2024/2025/2026, já commitadas pelos workflows
+// Carrega Estante + Leituras (2024 em diante, já commitadas pelos workflows
 // existentes) e monta, para cada uma, dois índices: por Título+Autor (match
 // forte) e por Título sozinho — usado como fallback só quando o título é
 // único na fonte, útil quando o nome do autor vem escrito de forma muito
@@ -35,6 +35,27 @@ function montarIndices(linhas, campoTitulo, campoAutor) {
   });
   Object.keys(contagemTitulo).forEach(t => { if (contagemTitulo[t] > 1) delete porTitulo[t]; });
   return { porTituloAutor, porTitulo };
+}
+
+// CSV das leituras de 2027 em diante (data/<ano>.csv), respeitando aspas, vírgulas e quebras de linha.
+function lerCsv(texto) {
+  const rows = [];
+  let row = [], field = '', aspas = false;
+  const t = texto.replace(/^\uFEFF/, '');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (aspas) {
+      if (c === '"' && t[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else field += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (c !== '\r') field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const header = (rows.shift() || []).map(h => h.trim());
+  return rows.map(r => Object.fromEntries(header.map((h, i) => [h, (r[i] || '').trim()])));
 }
 
 function carregarFontesComplementares() {
@@ -56,6 +77,16 @@ function carregarFontesComplementares() {
       leituras = leituras.concat(rows.map(r => ({ ...r, _ano: ano })));
     } catch (e) {
       console.warn(`Aviso: não consegui ler data/leituras-${ano}.json (`, e.message, ')');
+    }
+  });
+
+  // De 2027 em diante as leituras ficam em data/<ano>.csv. Ano novo: incluir na lista.
+  ['2027'].forEach(ano => {
+    try {
+      const rows = lerCsv(fs.readFileSync(`data/${ano}.csv`, 'utf8'));
+      leituras = leituras.concat(rows.map(r => ({ ...r, _ano: ano })));
+    } catch (e) {
+      console.warn(`Aviso: não consegui ler data/${ano}.csv (`, e.message, ')');
     }
   });
 
