@@ -8,7 +8,8 @@ Biblioteca Vesiuol é mantida por uma pessoa, atualizada com dados reais de leit
 
 - [Início](https://vesiuol.github.io/vesiuol/): KPIs gerais — livros lidos, páginas, autores, países e idiomas.
 - [Estante](https://vesiuol.github.io/vesiuol/estante/): todos os livros lidos desde 2020, com filtros e gráficos por gênero, formato, faixa etária e diversidade de autoria.
-- [2026](https://vesiuol.github.io/vesiuol/2026/): leituras do ano corrente, atualizadas automaticamente.
+- [2026](https://vesiuol.github.io/vesiuol/2026/): leituras de 2026.
+- [2027](https://vesiuol.github.io/vesiuol/2027/): meta de leitura de 2027 e o que já foi lido, atualizada automaticamente.
 - [Histórico](https://vesiuol.github.io/vesiuol/historico/): evolução ano a ano das leituras desde 2013.
 - [Desafio Livros pelo Mundo](https://vesiuol.github.io/vesiuol/desafio/): mapa e tabela dos 209 países do mundo, com status de leitura por país.
 - [Sobre](https://vesiuol.github.io/vesiuol/sobre/): apresentação da autora e a história por trás do projeto.
