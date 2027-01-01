@@ -49,6 +49,7 @@ const PAGES = [
   { file: "estante/index.html", active: "estante" },
   { file: "historico/index.html", active: "historico-overview" },
   { file: "2026/index.html", active: "historico-2026" },
+  { file: "2027/index.html", active: "historico-2026" },
   { file: "desafio/index.html", active: "desafio" },
   { file: "sobre/index.html", active: "sobre" },
   { file: "blog/index.html", active: "blog" },
