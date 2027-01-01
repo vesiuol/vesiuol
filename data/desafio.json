@@ -729,11 +729,11 @@
     "capa": "https://m.media-amazon.com/images/I/81Cxpl3a2+L._SY466_.jpg",
     "bandeira": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFwALNJmbUwkV2xioBt4Jgy0sbes_4M4k2DV1JVsvufQ&s=10",
     "nota": "",
-    "cor": "",
-    "genero_livro": "",
-    "diversidade_etnica": "",
-    "lgbtq": "",
-    "ownvoices": ""
+    "cor": "Negro",
+    "genero_livro": "Romance",
+    "diversidade_etnica": "Sim",
+    "lgbtq": "Não",
+    "ownvoices": "Sim"
   },
   {
     "pais": "Serra Leoa",
