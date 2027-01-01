@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- GTM:HEAD:START -->
+<!-- Google Consent Mode v2 — precisa rodar ANTES do GTM/gtag carregarem.
+     Defaults negados: nenhum cookie de analytics/ads roda até a pessoa
+     aceitar no banner (ver partials/gtm-body.html). Decisão: Registro de
+     Decisões, 2026-08-18 (banner de consentimento de cookies). -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-59CR472H');</script>
+<!-- End Google Tag Manager -->
+<!-- GTM:HEAD:END -->
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JE6ED0PYHR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JE6ED0PYHR');
+</script>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2027 — Biblioteca Vesiuol</title>
+<meta name="description" content="2027 é a página de leituras do ano da Biblioteca Vesiuol, reunindo meta de livros, páginas, autores, países e diversidade das leituras de Louise Victoria.">
+<link rel="canonical" href="https://vesiuol.github.io/vesiuol/2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Biblioteca Vesiuol">
+<meta property="og:title" content="2027 — Biblioteca Vesiuol">
+<meta property="og:description" content="2027 é a página de leituras do ano da Biblioteca Vesiuol, reunindo meta de livros, páginas, autores, países e diversidade das leituras de Louise Victoria.">
+<meta property="og:url" content="https://vesiuol.github.io/vesiuol/2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 — Biblioteca Vesiuol">
+<meta name="twitter:description" content="2027 é a página de leituras do ano da Biblioteca Vesiuol, reunindo meta de livros, páginas, autores, países e diversidade das leituras de Louise Victoria.">
+<meta property="og:image" content="https://vesiuol.github.io/vesiuol/og-image-livros-favoritos.png">
+<meta name="twitter:image" content="https://vesiuol.github.io/vesiuol/og-image-livros-favoritos.png">
+<!-- ICONS:START -->
+<link rel="icon" type="image/svg+xml" href="/vesiuol/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/vesiuol/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/vesiuol/apple-touch-icon.png">
+<!-- ICONS:END -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Leituras de 2027 — Biblioteca Vesiuol",
+  "description": "Conjunto de dados das leituras do ano de 2027 de Louise Victoria, incluindo progresso da meta de livros, páginas e horas lidas, perfil de gêneros e autores, e diversidade das obras.",
+  "url": "https://vesiuol.github.io/vesiuol/2027/",
+  "temporalCoverage": "2027",
+  "inLanguage": "pt-BR",
+  "creator": {
+    "@type": "Person",
+    "name": "Louise Victoria",
+    "url": "https://vesiuol.github.io/vesiuol/",
+    "sameAs": [
+      "https://www.linkedin.com/in/louise-victoria/",
+      "https://www.instagram.com/vesiuol/",
+      "https://medium.com/@vesiuol",
+      "https://github.com/vesiuol"
+    ]
+  },
+  "variableMeasured": [
+    "Quantidade de livros lidos",
+    "Meta anual de livros",
+    "Percentual da meta concluída",
+    "Total de páginas lidas",
+    "Total de horas ouvidas em audiobook",
+    "Quantidade de autores novos",
+    "Quantidade de países de origem dos autores",
+    "Gênero literário mais presente",
+    "Gênero de identidade dos autores",
+    "Idioma original mais presente",
+    "Formato de leitura predominante",
+    "Faixa etária predominante",
+    "Nota média das leituras",
+    "Distribuição de notas por leitura, incluindo notas fracionadas",
+    "Percentual de protagonistas LGBTQIA+",
+    "Percentual de diversidade étnico-racial",
+    "Percentual de obras #OwnVoices",
+    "Motivo da leitura",
+    "Origem do livro",
+    "País de origem do autor por livro"
+  ]
+}
+</script>
+<!-- CSS do Leaflet carregado sob demanda via loadCSS() (Governança Lighthouse Nível 4, Fase A) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vesiuol/assets/theme.css">
+<style>
+:root {
+  --sidebar-w:272px;
+  --header-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+.skip-link{position:absolute;left:-999px;top:0;z-index:200;background:var(--green);color:var(--white);padding:.6rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;}
+.skip-link:focus{left:1rem;top:.6rem;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+body{background:var(--white);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;display:flex;flex-direction:column;min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;z-index:200;height:var(--header-h);background:var(--white);border-bottom:1.5px solid #c5c5a0;display:flex;align-items:center;padding:0 2rem;gap:1.5rem;flex-shrink:0;}
+.nav-logo{display:flex;gap:5px;align-items:center;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--black);}
+nav ul{list-style:none;display:flex;gap:2rem;margin-left:auto;align-items:center;}
+nav ul li a{font-family:'DM Sans',sans-serif;color:var(--black);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:color .2s;}
+nav ul li a:hover{color:var(--green);}
+nav ul li a.active{background:var(--green);color:var(--white);padding:.28rem .7rem;border-radius:3px;font-weight:700;}
+.nav-hamburger{display:none;background:none;border:none;color:var(--black);font-size:1.4rem;cursor:pointer;margin-left:auto;}
+.page-wrap{display:grid;grid-template-columns:var(--sidebar-w) 1fr;flex:1;position:relative;}
+/* Fundo + linha divisória da sidebar estendidos até o fim do conteúdo real da página —
+   padronizado com /vesiuol/estante///vesiuol/desafio/ (bug encontrado 2026-08-09). */
+.page-wrap::before{content:'';position:absolute;top:0;left:0;width:var(--sidebar-w);height:100%;background:var(--surface);border-right:1.5px solid var(--border);z-index:0;}
+.intro-mobile{display:none;}
+.sidebar{min-width:0;background:transparent;border-right:none;position:sticky;top:var(--header-h);bottom:1.5rem;max-height:calc(100vh - var(--header-h) - 1.5rem);overflow-y:auto;padding:2rem 1.4rem;display:flex;flex-direction:column;gap:1.6rem;align-self:start;scrollbar-width:thin;scrollbar-color:var(--border) transparent;z-index:1;}
+.sb-label{font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;}
+.kpi-grid{min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+.kpi-card.accent{background:var(--green);border-color:var(--green-dark);grid-column:span 2;}
+.kpi-card.span2{grid-column:span 2;}
+.kpi-num{font-family:Georgia,serif;font-size:clamp(1.15rem,4.5vw,1.65rem);font-weight:400;line-height:1;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.kpi-card.accent .kpi-num{color:var(--white);font-size:clamp(1.3rem,5vw,1.9rem);}
+.kpi-lbl{font-family:'DM Sans',sans-serif;font-size:.68rem;color:var(--muted);margin-top:.25rem;line-height:1.3;}
+.kpi-card.accent .kpi-lbl{color:rgba(255,255,255,.75);}
+.prog-block{display:flex;flex-direction:column;gap:.75rem;}
+.prog-meta{display:flex;justify-content:space-between;font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--muted);margin-bottom:.3rem;}
+.prog-meta b{color:var(--text);font-weight:500;}
+.prog-track{height:6px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--green);border-radius:4px;}
+.meta-stats{display:flex;flex-direction:column;gap:0;}
+.meta-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border-soft);font-family:'DM Sans',sans-serif;font-size:.82rem;}
+.meta-row:last-child{border-bottom:none;}
+.meta-lbl{color:var(--muted);}
+.meta-val{font-family:Georgia,serif;font-size:1.1rem;font-weight:400;color:var(--text);}
+.meta-val.highlight{color:var(--green-dark);}
+.sb-nav-pills{display:flex;flex-direction:column;gap:.4rem;}
+.sb-nav-pill{font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1.5px solid var(--border-interactive);border-radius:50px;background:transparent;color:var(--muted);font-size:.74rem;cursor:pointer;text-align:left;transition:all .2s;}
+.sb-nav-pill:hover{background:var(--green);border-color:var(--green);color:var(--white);}
+.sb-nav-pill .pill-dot{width:22px;height:22px;border-radius:50%;background:var(--green);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--white);}
+.sb-nav-pill:hover .pill-dot{background:var(--white);color:var(--green);}
+.page-wrap{min-width:0;}
+.main{min-width:0;padding:2.8rem 3rem 3rem;}
+.intro-eyebrow{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);margin-bottom:1rem;}
+.intro-headline{margin-bottom:1.4rem;}
+.intro-headline-band{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4vw,3.8rem);font-weight:600;line-height:1.5;display:inline;background:var(--green);color:var(--white);padding:.14em .28em;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.intro-body{font-family:'DM Sans',sans-serif;font-size:1.02rem;line-height:1.85;color:var(--text);font-weight:500;}
+.intro-body strong{color:var(--text);font-weight:700;}
+.section-gap{margin-top:3rem;}
+.section-hr{border:none;border-top:1px solid var(--border-soft);margin-bottom:1.6rem;}
+.section-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.section-h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--white);background:var(--green);padding:.08em .4em;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.section-sub{font-family:'DM Sans',sans-serif;font-size:.72rem;color:var(--muted);letter-spacing:.04em;}
+.wbar{padding:.5rem 1rem;display:flex;gap:5px;align-items:center;border-bottom:1px solid var(--border-soft);}
+.wdot{width:8px;height:8px;border-radius:50%;background:#bbb;}
+.wtitle{font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:.4rem;}
+.perfil-text-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:.8rem;}
+.ptg-cell{background:var(--white);padding:1rem 1.1rem;}
+.ptg-label{font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.ptg-val{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;color:var(--text);}
+.ptg-sub{font-family:'DM Sans',sans-serif;font-size:.72rem;color:var(--muted);margin-top:.15rem;}
+.div-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.8rem;}
+.div-card{border:1.5px solid var(--border);border-radius:12px;padding:1rem .9rem;background:var(--white);}
+.div-num{font-family:Georgia,serif;font-size:1.8rem;font-weight:400;color:var(--green-dark);line-height:1;margin-bottom:.3rem;}
+.div-lbl{font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.div-sub{font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--muted);margin-top:.3rem;}
+.div-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:.5rem;}
+.div-fill{height:100%;background:var(--green);border-radius:2px;}
+.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem;}
+.writers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:.8rem;}
+.variety-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;}
+.rank-list{display:flex;flex-direction:column;gap:.6rem;max-height:280px;overflow-y:auto;padding-right:.3rem;}
+.rank-header{display:flex;justify-content:space-between;font-family:'DM Sans',sans-serif;font-size:.82rem;margin-bottom:.3rem;}
+.rank-pos{color:var(--muted);font-size:.72rem;margin-right:.4rem;}
+.rank-val{color:var(--green-dark);font-weight:500;}
+.rank-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.rank-fill{height:100%;background:var(--green);border-radius:3px;}
+.rank-fill.light{background:var(--green-light);}
+.chart-body{padding:1rem 1.2rem;position:relative;}
+.chart-body canvas{max-height:200px;}
+.chart-body.tall{height:280px;}
+.chart-body.tall canvas{max-height:340px;}
+.chart-body.barh canvas{max-height:240px;}
+/* Mapa — mesmo padrão do mapa da Estante (governança: mapas fora do Desafio seguem este padrão) */
+#map-2027{height:380px;border-radius:0 0 12px 12px;background:var(--green-light);}
+#map-2027 .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) opacity(.85);}
+.map-legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.8rem;font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--muted);}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;}
+.tag-filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.table-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem;align-items:center;}
+.search-wrap{flex:1;min-width:180px;max-width:240px;position:relative;}
+.search-wrap input{font-family:'DM Sans',sans-serif;width:100%;padding:.45rem 1rem .45rem 2rem;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text);outline:none;}
+.search-wrap::before{content:'⌕';position:absolute;left:.6rem;top:50%;transform:translateY(-50%);color:var(--muted);}
+.filter-select{font-family:'DM Sans',sans-serif;padding:.45rem .8rem;border:1.5px solid var(--border-interactive);border-radius:6px;font-size:.78rem;color:var(--text);background:var(--white);}
+table{width:100%;border-collapse:collapse;font-family:'DM Sans',sans-serif;font-size:.83rem;}
+thead tr{border-bottom:2px solid var(--black);}
+th{padding:.55rem .8rem;text-align:left;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;cursor:pointer;}
+td{padding:.6rem .8rem;border-bottom:1px solid #eee;vertical-align:middle;}
+tr:hover td{background:rgba(132,153,116,.05);}
+.badge{display:inline-block;padding:.18rem .55rem;border-radius:100px;font-size:.68rem;font-weight:500;}
+.badge-lido{background:#d4edd4;color:#1a5c1a;}
+.badge-lendo{background:#fef3cd;color:#7a5c00;}
+.badge-nao{background:#f5e4e4;color:#7a2020;}
+.stars{color:var(--green-dark);}
+.book-cover{width:26px;height:38px;object-fit:cover;border-radius:2px;display:block;}
+.cover-ph{width:26px;height:38px;background:#f0ede8;border:1.5px dashed var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.55rem;color:#999;}
+.table-footer{padding:.7rem 0;display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--muted);}
+.pagination{display:flex;gap:.3rem;}
+footer{background:var(--green);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-top:1.5px solid var(--green-dark);flex-shrink:0;}
+.footer-dots{display:flex;gap:5px;}
+.footer-dot{width:10px;height:10px;border-radius:50%;background:var(--white);}
+.footer-text{font-family:'DM Sans',sans-serif;font-size:.60rem;letter-spacing:.1em;text-transform:uppercase;color:var(--white);font-weight:500;}
+.data-error{display:none;background:#f5e4e4;border:1.5px solid #e0b3b3;color:#7a2020;border-radius:10px;padding:.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;margin-bottom:.8rem;line-height:1.5;}
+.data-error.show{display:block;}
+@media(max-width:900px){
+  :root{--sidebar-w:0px;}
+  .page-wrap{grid-template-columns:1fr;}
+  .page-wrap::before{display:none;}
+  .sidebar{position:static;height:auto;max-height:none;overflow:visible;width:100%;min-width:0;background:var(--surface);border-right:none;border-bottom:1.5px solid var(--border);padding-bottom:2rem;}
+  .main{min-width:0;padding:2rem 2rem 3rem;}
+  .kpi-grid{min-width:0;}
+  .charts-2col{grid-template-columns:1fr;}
+  .div-cards{grid-template-columns:1fr 1fr;}
+  .perfil-text-grid{grid-template-columns:1fr 1fr;}
+  .writers-grid{grid-template-columns:1fr 1fr;}
+  .variety-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  nav ul{display:none;position:absolute;top:52px;left:0;right:0;background:var(--white);flex-direction:column;padding:1rem 2rem;gap:1rem;border-bottom:1px solid var(--border);z-index:99;}
+  nav ul.open{display:flex;}
+  .nav-hamburger{display:block;}
+  .intro-mobile{display:block;padding:1.4rem 1.2rem 0;}
+  .main > section.intro-desktop{display:none;}
+  .main > nav.breadcrumb-desktop{display:none;}
+  .main{padding:0 0 2rem;}
+  .main section.section-gap{padding:0 1.2rem;}
+  .div-cards{grid-template-columns:1fr 1fr;}
+  .perfil-text-grid{grid-template-columns:1fr;}
+  .writers-grid{grid-template-columns:1fr;}
+  .variety-grid{grid-template-columns:1fr 1fr;}
+  .table-controls{flex-direction:column;align-items:stretch;}
+  .search-wrap{max-width:100%;}
+  table{font-size:.75rem;}
+  td,th{padding:.45rem .5rem;}
+  footer{padding:1rem;flex-wrap:wrap;gap:.5rem;}
+}
+
+/* ── NAV DROPDOWN: Histórico > Visão geral / 2027 — governança 2026-08-02 ── */
+.nav-dropdown { position: relative; display: flex; align-items: center; }
+.nav-dropdown::after { content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 6px; }
+.nav-caret {
+  background: none; border: none; cursor: pointer;
+  color: var(--black); font-size: .6rem; line-height: 1;
+  padding: .2rem .15rem; margin-left: -.1rem;
+  font-family: inherit;
+}
+.nav-submenu {
+  list-style: none;
+  position: absolute; top: calc(100% + 6px); left: 0;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--border);
+  min-width: 150px;
+  padding: .4rem;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  gap: .15rem;
+  z-index: 300;
+}
+.nav-dropdown:hover .nav-submenu,
+.nav-dropdown:focus-within .nav-submenu,
+.nav-dropdown.submenu-open .nav-submenu {
+  display: flex;
+}
+.nav-submenu li { list-style: none; }
+.nav-submenu li a {
+  display: block;
+  padding: .4rem .6rem;
+  font-size: .74rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.nav-submenu li a:hover { background: var(--green); color: var(--white); }
+@media (max-width: 600px) {
+  .nav-dropdown { flex-direction: column; align-items: center; width: 100%; } .nav-dropdown::after { display: none; }
+  .nav-dropdown:hover .nav-submenu { display: none; }
+  .nav-submenu {
+    position: static;
+    border: none; box-shadow: none;
+    padding: .2rem 0 .4rem 0;
+    width: 100%;
+  }
+  .nav-submenu li a { text-align: center; }
+  .nav-dropdown.submenu-open .nav-submenu { display: flex; }
+}
+/* Meta x lido (2027): cheio = lido; listrado = na meta. Não depende só de cor. */
+.rank-fill.plan,.plan{background:repeating-linear-gradient(135deg,var(--green-light) 0 4px,#fff 4px 7px);box-shadow:inset 0 0 0 1px var(--green);overflow:hidden;}
+.rank-read{display:block;height:100%;background:var(--green);}
+.meta-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:-.6rem 0 1.2rem;font-size:.72rem;color:var(--muted);}
+.meta-legend i{display:inline-block;width:22px;height:9px;margin-right:.4rem;border-radius:3px;}
+.meta-legend .solid{background:var(--green);}
+.filter-select{border-color:var(--border-interactive);}
+</style>
+</head>
+<body>
+<!-- GTM:BODY:START -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59CR472H"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Banner de consentimento de cookies (Google Consent Mode v2).
+     Decisão: Registro de Decisões, 2026-08-18. Estilo em assets/theme.css
+     (.cookie-consent e afins). Lógica: se a pessoa já escolheu antes
+     (localStorage), respeita a escolha sem mostrar o banner de novo. -->
+<div class="cookie-consent" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Consentimento de cookies" hidden>
+  <p>Este site usa cookies de análise para entender como as páginas são lidas.</p>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn cc-btn-decline" id="cc-decline">Recusar</button>
+    <button type="button" class="cc-btn cc-btn-accept" id="cc-accept">Aceitar</button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'vesiuol-cookie-consent';
+  var banner = document.getElementById('cookie-consent');
+  if(!banner) return;
+
+  function salvo(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function definir(valor){ try { localStorage.setItem(KEY, valor); } catch(e){} }
+
+  function atualizarConsent(status){
+    if (typeof gtag !== 'function') return;
+    gtag('consent', 'update', {
+      'ad_storage': status,
+      'ad_user_data': status,
+      'ad_personalization': status,
+      'analytics_storage': status
+    });
+  }
+
+  function abrir(){
+    banner.hidden = false;
+    document.body.classList.add('cc-open');
+    requestAnimationFrame(function(){ banner.classList.add('visible'); });
+  }
+
+  function fechar(){
+    banner.classList.remove('visible');
+    document.body.classList.remove('cc-open');
+    setTimeout(function(){ banner.hidden = true; }, 300);
+  }
+
+  var escolha = salvo();
+  if (escolha === 'granted') {
+    atualizarConsent('granted');
+  } else if (escolha === 'denied') {
+    // já recusou antes — não mostra o banner de novo, mantém tudo negado (default)
+  } else {
+    abrir();
+  }
+
+  var btnAceitar = document.getElementById('cc-accept');
+  var btnRecusar = document.getElementById('cc-decline');
+  if (btnAceitar) btnAceitar.addEventListener('click', function(){
+    definir('granted');
+    atualizarConsent('granted');
+    fechar();
+  });
+  if (btnRecusar) btnRecusar.addEventListener('click', function(){
+    definir('denied');
+    fechar();
+  });
+})();
+</script>
+<!-- GTM:BODY:END -->
+
+<a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+<!-- NAV:START -->
+<nav>
+  <a href="/vesiuol/" class="nav-logo" style="text-decoration:none" aria-label="Biblioteca Vesiuol — página inicial">
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot" style="background:var(--green)"></div>
+  </a>
+  <ul id="nav-menu">
+    <li><a href="/vesiuol/">Início</a></li>
+    <li><a href="/vesiuol/estante/">Estante</a></li>
+    <li><a href="/vesiuol/historico/" class="active">Histórico</a></li>
+    <li><a href="/vesiuol/desafio/">Desafio</a></li>
+    <li><a href="/vesiuol/blog/">Blog</a></li>
+    <li><a href="/vesiuol/sobre/">Sobre</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu" onclick="const u=document.getElementById('nav-menu');u.classList.toggle('open');this.setAttribute('aria-expanded', u.classList.contains('open'));">☰</button>
+</nav>
+<!-- NAV:END -->
+
+<div class="intro-mobile">
+  <nav class="breadcrumb" aria-label="Trilha de navegação">
+    <a href="/vesiuol/">Início</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/vesiuol/historico/">Histórico</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current" aria-current="page">2027</span>
+  </nav>
+  <h1 class="intro-headline"><span class="intro-headline-band">O que li, aprendi e descobri este ano</span></h1>
+  <p class="intro-body">
+    A parte legal de acompanhar os dados das minhas leituras ao longo do ano é conseguir perceber se estou evoluindo no quesito diversidade (explorando novos gêneros, autores e países), mas até mesmo se estou tendo boas leituras.
+  </p>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+
+    <div class="data-error" id="data-error">
+      Não foi possível carregar os dados agora. Verifique sua conexão e recarregue a página. Se o problema continuar, abra o Console do navegador (F12) para ver o erro exato.
+    </div>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi-card accent reveal">
+          <div class="kpi-num skeleton" id="kpi-lidos">—</div>
+          <div class="kpi-lbl">livros lidos</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-meta">—</div>
+          <div class="kpi-lbl">meta do ano</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-pct">—</div>
+          <div class="kpi-lbl">da meta concluída</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-paginas">—</div>
+          <div class="kpi-lbl">páginas lidas</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-horas">—</div>
+          <div class="kpi-lbl">horas ouvidas</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-autores-novos">—</div>
+          <div class="kpi-lbl">autores novos</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-num skeleton" id="kpi-paises">—</div>
+          <div class="kpi-lbl">países</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-block">
+      <div class="sb-label">Progresso da meta</div>
+      <div>
+        <div class="prog-meta"><span>Lidos</span><b id="prog-lidos-txt">— / —</b></div>
+        <div class="prog-track"><div class="prog-fill" id="prog-lidos-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-label">Status atual</div>
+      <div class="meta-stats">
+        <div class="meta-row"><span class="meta-lbl">Lendo agora</span><span class="meta-val" id="st-lendo">—</span></div>
+        <div class="meta-row"><span class="meta-lbl">Não lidos</span><span class="meta-val" id="st-naolidos">—</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-label">Ir para a seção</div>
+      <div class="sb-nav-pills">
+        <button class="sb-nav-pill" onclick="document.getElementById('sec-dados').scrollIntoView({behavior:'smooth'})"><span class="pill-dot">✦</span>Leituras em dados</button>
+        <button class="sb-nav-pill" onclick="document.getElementById('sec-mapa').scrollIntoView({behavior:'smooth'})"><span class="pill-dot">✦</span>De onde vieram?</button>
+        <button class="sb-nav-pill" onclick="document.getElementById('sec-lista').scrollIntoView({behavior:'smooth'})"><span class="pill-dot">✦</span>Livros de 2027</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main" id="conteudo-principal">
+
+    <nav class="breadcrumb breadcrumb-desktop" aria-label="Trilha de navegação">
+      <a href="/vesiuol/">Início</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/vesiuol/historico/">Histórico</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current" aria-current="page">2027</span>
+    </nav>
+
+    <section class="intro-desktop">
+      <p class="intro-headline"><span class="intro-headline-band">O que li, aprendi e descobri este ano</span></p>
+      <p class="intro-body">
+    A parte legal de acompanhar os dados das minhas leituras ao longo do ano é conseguir perceber se estou evoluindo no quesito diversidade (explorando novos gêneros, autores e países), mas até mesmo se estou tendo boas leituras.
+      </p>
+    </section>
+
+    <section class="section-gap" id="sec-dados">
+      <hr class="section-hr">
+      <div class="section-head">
+        <h2 class="section-h2">Leituras em dados</h2>
+        <span class="section-sub">Visão geral da meta</span>
+      </div>
+      <p class="meta-legend"><span><i class="solid" aria-hidden="true"></i>Já lido</span><span><i class="plan" aria-hidden="true"></i>Na meta, ainda não lido</span></p>
+
+      <div class="perfil-text-grid">
+        <div class="ptg-cell"><div class="ptg-label">Gênero mais presente</div><div class="ptg-val" id="pg-genero">—</div><div class="ptg-sub" id="pg-genero-sub">—</div></div>
+        <div class="ptg-cell"><div class="ptg-label">Quem escreve</div><div class="ptg-val" id="pg-autorgen">—</div><div class="ptg-sub" id="pg-autorgen-sub">—</div></div>
+        <div class="ptg-cell"><div class="ptg-label">Idioma mais presente</div><div class="ptg-val" id="pg-idioma">—</div><div class="ptg-sub">idioma original</div></div>
+        <div class="ptg-cell"><div class="ptg-label">Formato</div><div class="ptg-val" id="pg-formato">—</div><div class="ptg-sub">maioria</div></div>
+        <div class="ptg-cell"><div class="ptg-label">Faixa etária</div><div class="ptg-val" id="pg-faixa">—</div><div class="ptg-sub">público principal</div></div>
+        <div class="ptg-cell"><div class="ptg-label">Nota média</div><div class="ptg-val" id="pg-nota">—</div><div class="ptg-sub">de 5 estrelas</div></div>
+      </div>
+
+      <div class="div-cards">
+        <div class="div-card">
+          <div class="div-num" id="dc-lgbtq">—</div>
+          <div class="div-lbl">Protagonista LGBTQ+</div>
+          <div class="div-sub" id="dc-lgbtq-sub">—</div>
+          <div class="div-track"><div class="div-fill" id="dc-lgbtq-bar" style="width:0%"></div></div>
+        </div>
+        <div class="div-card">
+          <div class="div-num" id="dc-etnia">—</div>
+          <div class="div-lbl">Diversidade étnica</div>
+          <div class="div-sub" id="dc-etnia-sub">—</div>
+          <div class="div-track"><div class="div-fill" id="dc-etnia-bar" style="width:0%"></div></div>
+        </div>
+        <div class="div-card">
+          <div class="div-num" id="dc-own">—</div>
+          <div class="div-lbl">#OwnVoices</div>
+          <div class="div-sub" id="dc-own-sub">—</div>
+          <div class="div-track"><div class="div-fill" id="dc-own-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="charts-2col">
+        <div class="wcard">
+          <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Gêneros literários</span></div>
+          <div class="chart-body reveal">
+            <div class="rank-list" id="rank-generos"></div>
+          </div>
+        </div>
+        <div class="wcard">
+          <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Por que li?</span></div>
+          <div class="chart-body reveal">
+            <div class="rank-list" id="rank-porque"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-2col">
+        <div class="wcard">
+          <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Distribuição de notas</span></div>
+          <div class="chart-body tall reveal"><canvas id="c-notas-2027" role="img" aria-label="Gráfico de linha mostrando a quantidade de livros lidos por nota, de 1 a 5 estrelas, incluindo notas fracionadas."></canvas></div>
+        </div>
+        <div class="wcard">
+          <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Origem do livro</span></div>
+          <div class="chart-body reveal">
+            <div class="rank-list" id="rank-origem"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:.8rem;">
+        <div style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;padding-top:.4rem;border-top:1px solid var(--border-soft);">Dados dos escritores</div>
+        <div class="writers-grid">
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Gênero dos autores</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-genero-autores"></div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Cor / raça dos autores</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-cor-autores"></div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Autore novo ou já conhecido</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-autor-novo"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;padding-top:.4rem;border-top:1px solid var(--border-soft);">Variedade dos livros</div>
+        <div class="variety-grid">
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Idioma original</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-idioma"></div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Formato de leitura</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-formato"></div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Faixa etária</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-faixa"></div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Série ou livro único</span></div>
+            <div class="chart-body reveal">
+              <div class="rank-list" id="rank-serie"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section-gap" id="sec-mapa">
+      <hr class="section-hr">
+      <div class="section-head">
+        <h2 class="section-h2">De onde vieram minhas leituras?</h2>
+        <span class="section-sub" id="mapa-sub">Autores por país</span>
+      </div>
+      <div class="wcard">
+        <div class="wbar"><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><div class="wdot" aria-hidden="true"></div><span class="wtitle">Mapa 2027</span></div>
+        <div id="map-2027"></div>
+      </div>
+      <div class="map-legend" style="margin-top:.8rem;">
+        <span><span class="legend-dot" style="background:var(--green)"></span>Com livro lido</span>
+        <span><span class="legend-dot" style="background:#fff;border:2px dashed var(--green-dark)"></span>Na meta, ainda sem leitura</span>
+      </div>
+    </section>
+
+    <section class="section-gap" id="sec-lista">
+      <hr class="section-hr">
+      <div class="section-head">
+        <h2 class="section-h2">Livros de 2027</h2>
+        <span class="section-sub" id="lista-count">— livros</span>
+      </div>
+      <div class="tag-filters">
+        <button class="tag-btn active" data-tag="">Todos</button>
+        <button class="tag-btn" data-tag="lpm">Desafio LPM</button>
+        <button class="tag-btn" data-tag="lgbtqia">LGBTQIA+</button>
+        <button class="tag-btn" data-tag="diversidade">Diversidade étnica</button>
+        <button class="tag-btn" data-tag="ownvoices">#OwnVoices</button>
+        <button class="tag-btn" data-tag="audiobook">Audiobook</button>
+      </div>
+      <div class="table-controls">
+        <div class="search-wrap"><input type="text" id="search" placeholder="Buscar título, autor, gênero, país…"></div>
+        <select class="filter-select" id="f-status" aria-label="Filtrar por status de leitura"><option value="">Todos os status</option><option value="lido">Lido</option><option value="lendo">Lendo</option><option value="não lido">Não lido</option></select>
+        <select class="filter-select" id="f-genero" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option></select>
+        <select class="filter-select" id="f-formato" aria-label="Filtrar por formato"><option value="">Todos os formatos</option></select>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr>
+            <th style="width:34px"></th>
+            <th>Título ↕</th><th>Autor/a ↕</th><th>Gênero ↕</th>
+            <th>Pág. ↕</th><th>Áudio ↕</th><th>País ↕</th>
+            <th>Status ↕</th><th>⭐</th>
+          </tr></thead>
+          <tbody id="tbody">
+            <tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted)">Carregando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="t-info"></span>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER:START -->
+<footer>
+  <div class="footer-dots">
+    <div class="footer-dot"></div><div class="footer-dot"></div><div class="footer-dot"></div>
+  </div>
+  <span class="footer-text"><span id="footer-autora"></span>&nbsp;&nbsp;|&nbsp;&nbsp;© <span id="footer-ano"></span>&nbsp;&nbsp;|&nbsp;&nbsp;Atualizado em <span id="data-atualizacao">31 de dezembro de 2026</span></span>
+</footer>
+<!-- FOOTER:END -->
+
+<script src="/vesiuol/assets/search.js"></script>
+<script>
+// ── Governança Lighthouse — Nível 4, Fase A (lazy-load) ──
+// Chart.js, chartjs-plugin-datalabels, Leaflet e PapaParse só são baixados/executados quando
+// necessário (gráfico/mapa perto da viewport). Reduz JS não usado e TBT no carregamento
+// inicial. Mesmo padrão já aplicado em /vesiuol/estante/, /vesiuol/historico/ e /vesiuol/desafio/.
+function loadScript(src){
+  return new Promise((resolve, reject)=>{
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.body.appendChild(s);
+  });
+}
+function loadCSS(href){
+  return new Promise((resolve, reject)=>{
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href; l.onload = resolve; l.onerror = reject;
+    document.head.appendChild(l);
+  });
+}
+let _chartJsPromise = null;
+function ensureChartJs(){
+  if(!_chartJsPromise){
+    _chartJsPromise = loadScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js')
+      .then(()=>loadScript('https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js'))
+      .then(()=>{ Chart.register(ChartDataLabels); });
+  }
+  return _chartJsPromise;
+}
+let _leafletPromise = null;
+function ensureLeaflet(){
+  if(!_leafletPromise){
+    _leafletPromise = Promise.all([
+      loadCSS('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'),
+      loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'),
+      loadScript('/vesiuol/assets/paises.js')   // cadastro único de países (assets/paises.js): coordenada, variações de nome
+    ]);
+  }
+  return _leafletPromise;
+}
+let _papaPromise = null;
+function ensurePapaParse(){
+  if(!_papaPromise){
+    _papaPromise = loadScript('https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js');
+  }
+  return _papaPromise;
+}
+let _dataReadyResolve;
+const dataReadyPromise = new Promise(res=>{ _dataReadyResolve = res; });
+
+// ── FONTE DE DADOS ──────────────────────────────────────────────────────
+// A página agora lê um CSV LOCAL (data/2027.csv), que fica no mesmo
+// repositório e é atualizado a cada hora por um GitHub Action
+// (.github/workflows/update-data-2027.yml). Esse Action roda nos
+// servidores do GitHub e busca a planilha direto do Google — sem
+// depender do navegador, sem proxy, sem CORS, sem risco de bloqueio
+// por antivírus, rede/wifi ou navegador.
+//
+// Se o arquivo local ainda não existir (ex: antes da primeira execução
+// do Action), o código tenta os proxies antigos como último recurso.
+// const LOCAL_CSV_URL — substituída por URL absoluta + cache-busting dentro de fetchCSV() (ver abaixo)
+const BASE  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSr2QAOcSRlo1kTRVWZTyqeixEf0JMmT4m3T4sy4kZ_NQbYhtDPACquiTdb2bXQ76mVNnv1dBJQ2SNK/pub';
+const SHEET_URL_2027 = BASE + '?gid=1888218197&single=true&output=csv';
+const PROXIES = [
+  url => 'https://corsproxy.io/?url=' + encodeURIComponent(url),
+  url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+];
+
+const _cs = getComputedStyle(document.documentElement);
+const _cv = (name, fallback) => (_cs.getPropertyValue(name).trim() || fallback);
+const GREEN = _cv('--green', '#6b7e5e'), GREEN_DARK = _cv('--green-dark', '#57664c'), GREEN_LIGHT = _cv('--green-light', '#c8d4b8'), BLACK = _cv('--text', '#1a1a1a'), MUTED = _cv('--muted', '#555');
+
+/* COORDS (coordenada de cada país) saiu daqui: agora vive em assets/paises.js, cadastro único usado pelos 4 mapas
+   e conferido todo dia pelo workflow check-paises.yml. Decisão registrada na Governança (2026-11-21). */
+function norm(s){ return (s||'').toString().trim().toLowerCase(); }
+function isTrue(v){ return ['sim','yes','true','1','✓','x','verdadeiro'].includes(norm(v)); }
+// Coluna LIDO é um menu suspenso com 3 valores exatos: "Lido", "Lendo", "Não lido".
+// isLido() reconhece especificamente o valor "Lido" (e só ele) dessa coluna.
+function isLido(v){ return norm(v) === 'lido'; }
+function isLendo(v){ return norm(v).includes('lendo'); }
+function pi(v){ return parseInt(String(v||'').replace(/[^0-9]/g,'')) || 0; }
+function formatNota(v){
+  const n=parseFloat(String(v||'').replace(',','.'));
+  if(!n||n<=0) return null;
+  return (n%1===0) ? String(n) : String(n).replace('.',',');
+}
+// A coluna "Horas" da planilha vem no formato H:MM:SS (ex: "0:54:00", "4:30:00"),
+// não decimal — parseFloat sozinho para no primeiro ":" e perde os minutos
+// (ou zera, no caso de durações abaixo de 1h tipo "0:54:00"). Esta função
+// interpreta H:MM:SS corretamente e cai para decimal (com vírgula ou ponto)
+// como fallback, caso o valor venha em outro formato.
+function parseHorasToNum(v){
+  const s = String(v||'').trim();
+  if(!s) return 0;
+  if(s.includes(':')){
+    const [h,m,sec] = s.split(':').map(p=>parseInt(p,10)||0);
+    return (h||0) + (m||0)/60 + (sec||0)/3600;
+  }
+  const n = parseFloat(s.replace(',', '.'));
+  return isFinite(n) ? n : 0;
+}
+// Formata horas de audiobook (que podem vir com decimais, tipo "5,5" ou "5.5",
+// ou em H:MM:SS vindo direto da planilha) como "Xh Ymin" em vez de truncar/
+// arredondar tudo pra um número inteiro de horas.
+function formatHorasMin(v){
+  const num = parseHorasToNum(v);
+  if(!isFinite(num) || num<=0) return null;
+  const totalMin = Math.round(num*60);
+  const h = Math.floor(totalMin/60);
+  const m = totalMin%60;
+  if(h>0 && m>0) return h+'h '+m+'min';
+  if(h>0) return h+'h';
+  return m+'min';
+}
+// Usada EXCLUSIVAMENTE no KPI "horas ouvidas" do topo da página — arredonda pra
+// hora cheia, sem minutos (ex: "5h" em vez de "5h 30min"). Em todo o resto do site
+// (coluna Áudio da tabela, etc.) continua usando formatHorasMin() normalmente.
+function formatHorasArredondado(numHoras){
+  if(!isFinite(numHoras) || numHoras<=0) return null;
+  return Math.round(numHoras)+'h';
+}
+
+let dataLoadFailed = false;
+
+async function parseCSVText(t){
+  await ensurePapaParse();
+  const clean = t.replace(/^\uFEFF/,'');
+  const parsed = Papa.parse(clean, {header:true, skipEmptyLines:'greedy'});
+  const headers = parsed.meta && parsed.meta.fields ? parsed.meta.fields : [];
+  if(!headers.includes('Título')) return null;
+  return parsed.data;
+}
+
+async function fetchCSV(targetUrl){
+  // 1) Arquivo local primeiro (mesma origem do site, sem CORS, sem proxy).
+  try{
+    // URL absoluta (baseada na página atual, não relativa) + timestamp pra evitar
+    // que o CDN do GitHub Pages sirva um 404 antigo em cache (mais comum no mobile,
+    // que às vezes bate num servidor de borda diferente do desktop).
+    const localUrl = new URL('/vesiuol/data/2027.csv', window.location.href).href + '?v=' + Date.now();
+    const r = await fetch(localUrl, {cache:'no-store'});
+    if(r.ok){
+      const t = await r.text();
+      const data = await parseCSVText(t);
+      if(data && data.length){
+        console.log('Dados carregados do arquivo local data/2027.csv');
+        return data;
+      }
+      console.warn('data/2027.csv encontrado mas não pareceu um CSV válido — tentando proxies.');
+    }else{
+      console.warn('data/2027.csv não encontrado (HTTP '+r.status+') — tentando proxies.');
+    }
+  }catch(e){
+    console.warn('Falha ao ler data/2027.csv localmente — tentando proxies.', e);
+  }
+
+  // 2) Só se o arquivo local falhar, cai para os proxies antigos.
+  for(const buildProxyUrl of PROXIES){
+    const proxied = buildProxyUrl(targetUrl);
+    try{
+      const r = await fetch(proxied);
+      if(!r.ok) throw new Error('HTTP '+r.status+' via '+proxied);
+      const t = await r.text();
+      const data = await parseCSVText(t);
+      if(!data){
+        console.warn('CSV inesperado via', proxied, '— tentando próximo.');
+        continue;
+      }
+      return data;
+    }catch(e){
+      console.error('fetchCSV falhou via', proxied, e);
+    }
+  }
+  dataLoadFailed = true;
+  return [];
+}
+
+function countField(arr, key){
+  const c={};
+  arr.forEach(b=>{ const v=(b[key]||'').trim(); if(v) c[v]=(c[v]||0)+1; });
+  return c;
+}
+function topN(obj,n){ return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n); }
+
+function buildRank(elId, keyFn){
+  const el=document.getElementById(elId); if(!el) return;
+  const tot={}, lid={};
+  allRows.forEach(b=>{ const v=(keyFn(b)||'').trim(); if(!v) return; tot[v]=(tot[v]||0)+1; if(isLido(b['LIDO'])) lid[v]=(lid[v]||0)+1; });
+  const pairs=topN(tot, 999);
+  if(!pairs.length){ el.innerHTML='<div style="font-size:.78rem;color:var(--muted)">Sem dados</div>'; return; }
+  const max=pairs[0][1];
+  el.innerHTML=pairs.map(([label,val],i)=>`
+    <div class="rank-item">
+      <div class="rank-header">
+        <span><span class="rank-pos">${i+1}.</span>${label}</span>
+        <span class="rank-val">${lid[label]||0} de ${val}</span>
+      </div>
+      <div class="rank-track" aria-hidden="true"><div class="rank-fill plan" style="width:${Math.round(val/max*100)}%"><span class="rank-read" style="width:${Math.round((lid[label]||0)/val*100)}%"></span></div></div>
+    </div>`).join('');
+}
+
+let allRows=[], lidos=[], filtered=[], activeTag='', page=1;
+const PER=20;
+
+function showDataError(){
+  const el=document.getElementById('data-error');
+  if(el) el.classList.add('show');
+  document.getElementById('tbody').innerHTML =
+    '<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted)">Não foi possível carregar os dados agora. Recarregue a página.</td></tr>';
+  ['kpi-lidos','kpi-meta','kpi-pct','kpi-paginas','kpi-horas','kpi-autores-novos','kpi-paises'].forEach(id=>{const e=document.getElementById(id); if(e) e.classList.remove('skeleton');});
+}
+
+// Precisa ficar FORA de init() — é chamada pelo IntersectionObserver (chartsObs, lá embaixo),
+// que roda no escopo global. Uma função declarada dentro de init() só existe lá dentro
+// (bug anterior: "buildNotasChart is not defined" no console, o gráfico nunca desenhava).
+function buildNotasChart(lidos){
+  const notasLabels=['1','1,5','2','2,5','3','3,5','4','4,5','5'];
+  const notasVals=new Array(notasLabels.length).fill(0);
+  lidos.forEach(b=>{
+    const n=parseFloat((b['NOTA']||'').replace(',','.'));
+    if(n>=1&&n<=5){
+      const key=(n%1===0)?String(n):String(n).replace('.',',');
+      const idx=notasLabels.indexOf(key);
+      if(idx>-1) notasVals[idx]++;
+    }
+  });
+  const notasEl=document.getElementById('c-notas-2027');
+  if(notasEl){
+    new Chart(notasEl,{type:'line',
+      data:{labels:notasLabels,datasets:[{data:notasVals,borderColor:GREEN,backgroundColor:GREEN+'22',
+        borderWidth:2.5,pointRadius:5,pointBackgroundColor:GREEN,fill:true,tension:.35}]},
+      options:{maintainAspectRatio:false,layout:{padding:{top:22}},
+        plugins:{legend:{display:false},datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,
+          anchor:'end',align:'top',color:BLACK,font:{family:'DM Sans',size:10,weight:'500'},
+          formatter:v=>v>0?v:'',clamp:true}},
+        scales:{
+          x:{grid:{color:'#eee',lineWidth:.7},ticks:{font:{family:'DM Sans',size:10},color:MUTED},border:{display:false}},
+          y:{grid:{color:'#eee',lineWidth:.7},ticks:{font:{family:'DM Sans',size:10},color:MUTED},border:{display:false},beginAtZero:true}
+        }}});
+    /* ── ACESSIBILIDADE: tabela sr-only de apoio ao gráfico (mesmo padrão de /vesiuol/historico/) ──
+       Não altera nada visual: só injeta uma tabela oculta visualmente, acessível a leitor de tela,
+       logo após o canvas, com os mesmos dados usados pra desenhar o gráfico. */
+    (function accessibleChart(canvasId, caption, labels, data){
+      const canvas=document.getElementById(canvasId); if(!canvas) return;
+      const summary=labels.map((l,i)=>`${l}: ${data[i]}`).join(', ');
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label', canvas.getAttribute('aria-label') || (caption+'. '+summary));
+      const tableId=canvasId+'-table';
+      const existing=document.getElementById(tableId); if(existing) existing.remove();
+      const table=document.createElement('table');
+      table.id=tableId; table.className='sr-only';
+      table.innerHTML=`<caption>${caption}</caption><thead><tr><th scope="col">Nota</th><th scope="col">Quantidade de livros</th></tr></thead><tbody>${
+        labels.map((l,i)=>`<tr><td>${l}</td><td>${data[i]}</td></tr>`).join('')
+      }</tbody></table>`;
+      canvas.insertAdjacentElement('afterend', table);
+      canvas.setAttribute('aria-describedby', tableId);
+    })('c-notas-2027', 'Distribuição de avaliações por nota (estrelas), 2027', notasLabels, notasVals);
+  }
+}
+
+async function init(){
+  try{
+    allRows = await fetchCSV(SHEET_URL_2027);
+    allRows = allRows.filter(r => {
+      const t = (r['Título']||'').trim();
+      // Descarta linhas vazias, linhas cujo "Título" é só número, e linhas de totais/gráfico
+      // (ex: linha de resumo com "(gráfico)"/"(resumo)" em várias colunas) — isso acontece quando
+      // uma célula de fórmula (ex: contagem de livros) vaza pra mesma coluna no CSV exportado.
+      if(!t || /^\d+([.,]\d+)?$/.test(t)) return false;
+      const valoresLinha = Object.values(r).join(' ').toLowerCase();
+      if(valoresLinha.includes('(gráfico)') || valoresLinha.includes('(resumo)')) return false;
+      return true;
+    });
+    lidos   = allRows.filter(r => isLido(r['LIDO']));
+
+    if(dataLoadFailed){
+      showDataError();
+      return;
+    }
+
+    const lendo   = allRows.filter(r => isLendo(r['LIDO']));
+    const naoLido = allRows.filter(r => !isLido(r['LIDO']) && !isLendo(r['LIDO']));
+
+    const totalPaginas = lidos.reduce((s,b)=>s+pi(b['Páginas']),0);
+    const totalHorasNum = lidos.reduce((s,b)=> s + parseHorasToNum(b['Horas']), 0);
+    const autoresNovos = lidos.filter(b=>isTrue(b['Primeira vez lendo autore'])).length;
+    const paises        = new Set(lidos.map(b=>b['País']).filter(Boolean)).size;
+    const totalMeta = allRows.length;
+    const pctMeta = totalMeta>0 ? Math.round(lidos.length/totalMeta*100) : 0;
+
+    document.getElementById('kpi-lidos').textContent = lidos.length;
+    document.getElementById('kpi-meta').textContent = totalMeta;
+    document.getElementById('kpi-pct').textContent = pctMeta+'%';
+    document.getElementById('kpi-paginas').textContent = totalPaginas.toLocaleString('pt-BR');
+    document.getElementById('kpi-horas').textContent = formatHorasArredondado(totalHorasNum) || '0h';
+    document.getElementById('kpi-autores-novos').textContent = autoresNovos;
+    document.getElementById('kpi-paises').textContent = paises;
+    ['kpi-lidos','kpi-meta','kpi-pct','kpi-paginas','kpi-horas','kpi-autores-novos','kpi-paises'].forEach(id=>document.getElementById(id).classList.remove('skeleton'));
+
+    document.getElementById('prog-lidos-txt').textContent = lidos.length+' / '+totalMeta;
+    setTimeout(()=>{ document.getElementById('prog-lidos-fill').style.width = Math.min(pctMeta,100)+'%'; }, 300);
+
+    document.getElementById('st-lendo').textContent = lendo.length;
+    document.getElementById('st-naolidos').textContent = naoLido.length;
+
+    const gnObj = countField(allRows,'Gênero');
+    const topGn = topN(gnObj,1)[0];
+    if(topGn){ document.getElementById('pg-genero').textContent = topGn[0]; document.getElementById('pg-genero-sub').textContent = topGn[1]+' livros na meta'; }
+
+    const gaObj = countField(allRows,'Se identifica como...');
+    const topGa = topN(gaObj,1)[0];
+    if(topGa){ document.getElementById('pg-autorgen').textContent = topGa[0]; document.getElementById('pg-autorgen-sub').textContent = topGa[1]+' de '+allRows.length+' livros na meta'; }
+
+    const idObj = countField(allRows,'Idioma');
+    const topId = topN(idObj,1)[0];
+    if(topId) document.getElementById('pg-idioma').textContent = topId[0];
+
+    const fmObj = countField(allRows,'Formato');
+    const topFm = topN(fmObj,1)[0];
+    if(topFm) document.getElementById('pg-formato').textContent = topFm[0];
+
+    const fxObj = countField(allRows,'Faixa etária');
+    const topFx = topN(fxObj,1)[0];
+    if(topFx) document.getElementById('pg-faixa').textContent = topFx[0];
+
+    const notas = lidos.map(b=>parseFloat((b['NOTA']||'').replace(',','.'))).filter(n=>n>0);
+    const notaMedia = notas.length ? (notas.reduce((a,b)=>a+b,0)/notas.length) : 0;
+    document.getElementById('pg-nota').textContent = notas.length ? notaMedia.toFixed(1)+' ★' : '—';
+
+    function pctSim(arr, col){ const tot=arr.length; const sim=arr.filter(b=>isTrue(b[col])).length; return {pct:tot>0?Math.round(sim/tot*100):0, n:sim, tot}; }
+    function setDiv(prefix, data, col){
+      const lidosSim = lidos.filter(b=>isTrue(b[col])).length;
+      document.getElementById('dc-'+prefix).textContent = data.pct+'%';
+      document.getElementById('dc-'+prefix+'-sub').textContent = data.n+' de '+data.tot+' na meta · '+lidosSim+' já lido'+(lidosSim!==1?'s':'');
+      const bar=document.getElementById('dc-'+prefix+'-bar');
+      bar.classList.add('plan');
+      bar.innerHTML='<span class="rank-read" style="width:'+(data.n?Math.round(lidosSim/data.n*100):0)+'%"></span>';
+      setTimeout(()=>{ bar.style.width = data.pct+'%'; }, 300);
+    }
+    setDiv('lgbtq', pctSim(allRows,'Protagonista LGBTQ+'), 'Protagonista LGBTQ+');
+    setDiv('etnia', pctSim(allRows,'Diversidade etnica/racial'), 'Diversidade etnica/racial');
+    setDiv('own', pctSim(allRows,'#OwnVoices?'), '#OwnVoices?');
+
+    buildRank('rank-generos', b=>b['Gênero']);
+    buildRank('rank-porque', b=>b['Por que li?']);
+    buildRank('rank-origem', b=>b['Origem do livro?']);
+    buildRank('rank-genero-autores', b=>b['Se identifica como...']);
+    buildRank('rank-cor-autores', b=>b['Cor']);
+    buildRank('rank-autor-novo', b=>isTrue(b['Primeira vez lendo autore'])?'Autore novo':'Já conhecia');
+    buildRank('rank-idioma', b=>b['Idioma']);
+    buildRank('rank-formato', b=>b['Formato']);
+    buildRank('rank-faixa', b=>b['Faixa etária']);
+    buildRank('rank-serie', b=>b['Série ou único?']);
+
+    const paisesMeta = new Set(allRows.map(b=>b['País']).filter(Boolean)).size;
+    document.getElementById('mapa-sub').textContent = paisesMeta+' países na meta · '+paises+' já lido'+(paises!==1?'s':'');
+    _dataReadyResolve(lidos);
+
+    buildFilters();
+    filtered=[...allRows];
+    renderTable();
+  }catch(e){
+    console.error('init() falhou:', e);
+    showDataError();
+  }
+}
+
+function buildMap(books){
+  const mapEl=document.getElementById('map-2027'); if(!mapEl || !window.L) return;
+  const map=L.map('map-2027',{scrollWheelZoom:true}).setView([20,10],2);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+  const pc=countField(allRows,'País'), pl=countField(books,'País');
+  Object.entries(pc).forEach(([p,q])=>{
+    const c=window.PAISES && PAISES.coord(p); if(!c) return;   // "(gráfico)", "Diversos" e vazio não têm coordenada: ficam fora do mapa
+    const n=pl[p]||0;
+    L.circleMarker(c,{radius:Math.max(6,Math.min(22,6+Math.sqrt(q)*4)),fillColor:n?GREEN:'#fff',color:n?'#fff':GREEN_DARK,weight:n?1.5:2,dashArray:n?null:'4 3',fillOpacity:n?.85:.7})
+      .addTo(map).bindPopup('<strong>'+p+'</strong><br>'+n+' de '+q+' lido'+(n!==1?'s':''));
+  });
+}
+
+function buildFilters(){
+  ['Gênero'].forEach(col=>{
+    const sel=document.getElementById('f-genero');
+    [...new Set(allRows.map(b=>b[col]).filter(Boolean))].sort().forEach(v=>{
+      const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);
+    });
+  });
+  ['Formato'].forEach(col=>{
+    const sel=document.getElementById('f-formato');
+    [...new Set(allRows.map(b=>b[col]).filter(Boolean))].sort().forEach(v=>{
+      const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);
+    });
+  });
+  ['search','f-status','f-genero','f-formato'].forEach(id=>{
+    document.getElementById(id).addEventListener(id==='search'?'input':'change', applyFilters);
+  });
+  document.querySelectorAll('.tag-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tag-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); activeTag=btn.dataset.tag; applyFilters();
+  }));
+}
+
+function applyFilters(){
+  const q=norm(document.getElementById('search').value);
+  const st=document.getElementById('f-status').value;
+  const gn=document.getElementById('f-genero').value;
+  const fm=document.getElementById('f-formato').value;
+  filtered=allRows.filter(b=>{
+    if(q && window.VesiuolBusca && !VesiuolBusca.combina(q,[b['Título'],b['Nome'],b['Gênero'],b['País']])) return false;
+    if(st==='lido' && !isLido(b['LIDO'])) return false;
+    if(st==='lendo' && !isLendo(b['LIDO'])) return false;
+    if(st==='não lido' && (isLido(b['LIDO'])||isLendo(b['LIDO']))) return false;
+    if(gn && b['Gênero']!==gn) return false;
+    if(fm && b['Formato']!==fm) return false;
+    if(activeTag==='lpm' && norm(b['Por que li?'])!=='desafio lpm') return false;
+    if(activeTag==='lgbtqia' && !isTrue(b['Protagonista LGBTQ+'])) return false;
+    if(activeTag==='diversidade' && !isTrue(b['Diversidade etnica/racial'])) return false;
+    if(activeTag==='ownvoices' && !isTrue(b['#OwnVoices?'])) return false;
+    if(activeTag==='audiobook' && !norm(b['Formato']).includes('audio')) return false;
+    return true;
+  });
+  page=1; renderTable();
+}
+
+function altTextCapa(b){
+  const esc=s=>String(s||'').replace(/"/g,'&quot;');
+  const titulo=b['Título'], nome=b['Nome'];
+  if(titulo) return esc(`Capa do livro ${titulo}${nome?`, de ${nome}`:''}`);
+  if(nome) return esc(`Capa de livro de ${nome}`);
+  return esc('Capa de livro');
+}
+function renderTable(){
+  const start=(page-1)*PER;
+  const pg=filtered.slice(start,start+PER);
+  const tbody=document.getElementById('tbody');
+  document.getElementById('lista-count').textContent=filtered.length+' livro'+(filtered.length!==1?'s':'');
+  if(!filtered.length){
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted)">Nenhum encontrado.</td></tr>';
+    document.getElementById('t-info').textContent='';
+    document.getElementById('pagination').innerHTML='';
+    return;
+  }
+  tbody.innerHTML=pg.map(b=>{
+    const linhaLendo = isLendo(b['LIDO']);
+    const st = isLido(b['LIDO']) ? 'Lido' : (linhaLendo ? 'Lendo' : 'Não lido');
+    const bc = isLido(b['LIDO']) ? 'badge-lido' : (linhaLendo ? 'badge-lendo' : 'badge-nao');
+    const notaFmt = formatNota(b['NOTA']);
+    const starsHtml = notaFmt ? '<span class="stars">'+notaFmt+' ★</span>' : '—';
+    const audio = norm(b['Formato']).includes('audio') ? (formatHorasMin(b['Horas']) || '—') : '—';
+    const capa = b['Capa do livro'] ? `<img class="book-cover" src="${b['Capa do livro']}" alt="${altTextCapa(b)}" loading="lazy" onerror="this.outerHTML='<div class=\\'cover-ph\\'>—</div>'">` : `<div class="cover-ph">—</div>`;
+    return `<tr>
+      <td>${capa}</td>
+      <td><strong>${b['Título']||'—'}</strong></td>
+      <td>${b['Nome']||'—'}</td>
+      <td>${b['Gênero']||'—'}</td>
+      <td>${b['Páginas']||'—'}</td>
+      <td>${audio}</td>
+      <td>${b['País']||'—'}</td>
+      <td><span class="badge ${bc}">${st}</span></td>
+      <td>${starsHtml}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('t-info').textContent=(start+1)+'–'+Math.min(start+PER,filtered.length)+' de '+filtered.length;
+  const pages=Math.ceil(filtered.length/PER);
+  const pag=document.getElementById('pagination'); pag.innerHTML='';
+  for(let i=1;i<=pages;i++){
+    const btn=document.createElement('button');
+    btn.className='page-btn'+(i===page?' active':'');
+    btn.textContent=i;
+    btn.onclick=()=>{ page=i; renderTable(); };
+    pag.appendChild(btn);
+  }
+}
+
+// Governança Lighthouse Nível 4, Fase A: observers que disparam o carregamento das libs
+// pesadas só quando as seções correspondentes chegam perto da viewport. Mesmo padrão de
+// /vesiuol/estante/, /vesiuol/historico/ e /vesiuol/desafio/.
+const chartsObs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      chartsObs.disconnect();
+      Promise.all([ensureChartJs(), dataReadyPromise]).then(([_, lidos])=>{
+        buildNotasChart(lidos);
+      });
+    }
+  });
+}, {rootMargin:'400px 0px'});
+
+const mapObs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      mapObs.disconnect();
+      Promise.all([ensureLeaflet(), dataReadyPromise]).then(([_, lidos])=>{
+        buildMap(lidos);
+      });
+    }
+  });
+}, {rootMargin:'400px 0px'});
+
+const _notasChartEl = document.getElementById('c-notas-2027');
+if(_notasChartEl) chartsObs.observe(_notasChartEl);
+const _mapa2027El = document.getElementById('map-2027');
+if(_mapa2027El) mapObs.observe(_mapa2027El);
+
+init();
+</script>
+<script src="/vesiuol/assets/config.js"></script>
+<script src="/vesiuol/assets/motion.js"></script>
+<script>
+document.getElementById("footer-autora").textContent = SITE_CONFIG.autora;
+document.getElementById("footer-ano").textContent = SITE_CONFIG.copyrightAno;
+</script>
+
+<!-- Botão voltar ao topo -->
+<button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+<script>
+(function(){
+  var btn = document.getElementById('back-to-top');
+  if(!btn) return;
+  var threshold = window.innerHeight * 0.8;
+  function toggle(){ btn.classList.toggle('visible', window.scrollY > threshold); }
+  window.addEventListener('scroll', toggle, {passive:true});
+  toggle();
+  btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+
+</body>
+</html>
