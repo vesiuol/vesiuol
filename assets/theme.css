@@ -368,3 +368,6 @@ body.cc-open .back-to-top { bottom: 6.4rem; }
 
 /* Sobre, "Em quem me inspirei": nomes maiores que o texto (2027-01-02). */
 .insp-name { font-size: 1.6rem !important; }
+
+/* Título principal do Início no mesmo peso das outras páginas (2027-01-02). */
+.hero-title { font-weight: 600 !important; }
