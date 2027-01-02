@@ -109,8 +109,8 @@
    Decisão: Registro de Decisões, 2026-09-09 (atualizada 2026-09-10).
    Estendido a #map-2026 (página 2026) em 2026-09-10 — mesmo padrão Leaflet,
    ID próprio não coberto pela regra até então. Achado por Louise ao testar Tab. */
-#map, #dlm-map, #hist-map, #map-2026 { position: relative; }
-#map::after, #dlm-map::after, #hist-map::after, #map-2026::after {
+#map, #dlm-map, #hist-map, #map-2026, #map-2027 { position: relative; }
+#map::after, #dlm-map::after, #hist-map::after, #map-2026::after, #map-2027::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -122,7 +122,7 @@
 #map:focus-visible::after,
 #dlm-map:focus-visible::after,
 #hist-map:focus-visible::after,
-#map-2026:focus-visible::after {
+#map-2026:focus-visible::after, #map-2027:focus-visible::after {
   display: block;
   border: 4px solid var(--green-dark);
 }
