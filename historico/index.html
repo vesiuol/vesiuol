@@ -940,8 +940,8 @@ const WHITE       = _cv('--white', '#ffffff');
 const MUTED       = _cv('--muted', '#555');
 
 const TODOS_ANOS = ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026','2027'];
-const CAT_COR    = ['Branco','Negro','Asiáticos','Diversos','Outros'];
-const CAT_GENERO = ['Feminino','Masculino','M. Trans','Não binário','Outros'];
+const CAT_COR    = ['Branco','Negro','Asiáticos','Nativo Americano','Diversos','Outros'];
+const CAT_GENERO = ['Feminino','Masculino','F. Trans','M. Trans','Não binário','Outros'];
 const CAT_NOTAS  = ['1','1,5','2','2,5','3','3,5','4','4,5','5'];
 const CAT_IDIOMA_SKIP = ['Idiomas','Cor escritor','Gênero escritor','Notas'];
 
@@ -1008,7 +1008,8 @@ function subVals(cats, ano) {
   const anos = ano ? [ano] : TODOS_ANOS;
   const res = {};
   cats.forEach(cat => {
-    const row = VIS.find(r => (r['Idiomas']||'').trim()===cat);
+    const bloco = cats===CAT_COR ? 'Cor escritor' : cats===CAT_GENERO ? 'Gênero escritor' : 'Notas';
+    const row = linhasDaSecao(VIS, bloco).find(r => (r['Idiomas']||'').trim()===cat);
     if (!row) return;
     res[cat] = anos.reduce((s,a) => s+pi(row[a+'_1']), 0);
   });
@@ -1260,6 +1261,29 @@ function mkWaffle(containerId, entries) {
 const ANOS_SO_LIDOS = ['2027'];
 const chave = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 
+// A coluna Idiomas da VISÃO GERAL tem blocos com título; "Outros" só vale dentro do próprio bloco.
+const SECOES = ['Cor escritor','Gênero escritor','Notas'];
+function linhasDaSecao(vis, titulo) {
+  const ini = vis.findIndex(r => (r['Idiomas']||'').trim()===titulo);
+  if (ini < 0) return [];
+  const resto = vis.slice(ini+1);
+  const fim = resto.findIndex(r => SECOES.includes((r['Idiomas']||'').trim()));
+  return fim < 0 ? resto : resto.slice(0, fim);
+}
+// Cor, gênero e nota: valor sem linha no bloco entra em "Outros" daquele bloco (nunca vira idioma).
+function somarNaSecao(vis, titulo, rotulo, campo) {
+  rotulo = String(rotulo||'').trim(); if (!rotulo) return;
+  const linhas = linhasDaSecao(vis, titulo);
+  let r = linhas.find(x => chave(x['Idiomas'])===chave(rotulo))
+       || linhas.find(x => chave(x['Idiomas'])==='outros');
+  if (!r) {
+    const ini = vis.findIndex(x => (x['Idiomas']||'').trim()===titulo);
+    if (ini < 0) return;
+    r = {'Idiomas':'Outros'}; vis.splice(ini+1, 0, r);
+  }
+  r[campo] = pi(r[campo]) + 1;
+}
+
 function somarLidos(vis, ano, livros) {
   const lidos = livros.filter(b => String(b['Título']||'').trim() && chave(b['LIDO'])==='lido');
   vis.forEach(r => {                       // zera o ano: vale só a contagem abaixo
@@ -1283,9 +1307,9 @@ function somarLidos(vis, ano, livros) {
     somar('', '#OwnVoices', ano, sim('#OwnVoices?'));
     somar('', b['Gênero'], ano, 1);
     somar('Idiomas', b['Idioma'], ano+'_1', 1);
-    somar('Idiomas', chave(b['Cor'])==='asiatico' ? 'Asiáticos' : b['Cor'], ano+'_1', 1);
-    somar('Idiomas', b['Se identifica como...'], ano+'_1', 1);
-    somar('Idiomas', String(b['NOTA']||'').replace('.',','), ano+'_1', 1);
+    somarNaSecao(vis, 'Cor escritor', chave(b['Cor'])==='asiatico' ? 'Asiáticos' : b['Cor'], ano+'_1');
+    somarNaSecao(vis, 'Gênero escritor', b['Se identifica como...'], ano+'_1');
+    somarNaSecao(vis, 'Notas', String(b['NOTA']||'').replace('.',','), ano+'_1');
     somar('Países', b['País'], ano+'_2', 1);
   });
 }
