@@ -35,4 +35,4 @@ nav ul li a:hover { color: var(--green); }
 
 /* Medidas do rodapé, iguais em todas as páginas (2027-01-02).
    !important porque o <style> de cada página carrega depois deste arquivo. */
-@media (min-width:601px){ footer { padding: 1rem 2rem !important; } }
+footer { padding: 1rem 2rem !important; }
