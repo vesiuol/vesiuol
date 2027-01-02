@@ -1284,6 +1284,9 @@ function somarNaSecao(vis, titulo, rotulo, campo) {
   r[campo] = pi(r[campo]) + 1;
 }
 
+// Nomes usados nas abas anuais que na VISÃO GERAL têm outra grafia (evita categoria duplicada).
+const APELIDOS = {'classico':'Clássicos', 'quadrinhos de nao-ficcao':'Quadrinhos N.F.'};
+
 function somarLidos(vis, ano, livros) {
   const lidos = livros.filter(b => String(b['Título']||'').trim() && chave(b['LIDO'])==='lido');
   vis.forEach(r => {                       // zera o ano: vale só a contagem abaixo
@@ -1305,7 +1308,7 @@ function somarLidos(vis, ano, livros) {
     somar('', 'Protagonistas LGBTQIA+', ano, sim('Protagonista LGBTQ+'));
     somar('', 'Representatividade etnica/racial', ano, sim('Diversidade etnica/racial'));
     somar('', '#OwnVoices', ano, sim('#OwnVoices?'));
-    somar('', b['Gênero'], ano, 1);
+    somar('', APELIDOS[chave(b['Gênero'])] || b['Gênero'], ano, 1);
     somar('Idiomas', b['Idioma'], ano+'_1', 1);
     somarNaSecao(vis, 'Cor escritor', chave(b['Cor'])==='asiatico' ? 'Asiáticos' : b['Cor'], ano+'_1');
     somarNaSecao(vis, 'Gênero escritor', b['Se identifica como...'], ano+'_1');
