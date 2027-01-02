@@ -590,7 +590,7 @@ const PROXY = 'https://corsproxy.io/?url=';
 const BASE_LEITURAS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSr2QAOcSRlo1kTRVWZTyqeixEf0JMmT4m3T4sy4kZ_NQbYhtDPACquiTdb2bXQ76mVNnv1dBJQ2SNK/pub';
 const URL_VIS = PROXY + encodeURIComponent(BASE_LEITURAS + '?gid=700848757&single=true&output=csv');
 
-const TODOS_ANOS = ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+const TODOS_ANOS = ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026','2027'];
 const CAT_NOTAS  = ['1','1,5','2','2,5','3','3,5','4','4,5','5'];
 
 const pi = v => parseInt(String(v||'').replace(/[^0-9]/g,'')) || 0;
@@ -656,9 +656,87 @@ function formatMinutosParaHoraMin(totalMin){
   return h + ':' + String(m).padStart(2,'0');
 }
 
+/* ── 2027 EM DIANTE: só livros com status LIDO ──
+   2013–2026 continuam vindo da aba VISÃO GERAL. Os anos abaixo são contados direto de data/<ano>.csv
+   e encaixados no VIS no mesmo formato (ano, ano_1, ano_2). Ano novo: incluir aqui e em TODOS_ANOS. */
+const ANOS_SO_LIDOS = ['2027'];
+const chave = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+
+// A coluna Idiomas da VISÃO GERAL tem blocos com título; "Outros" só vale dentro do próprio bloco.
+const SECOES = ['Cor escritor','Gênero escritor','Notas'];
+function linhasDaSecao(vis, titulo) {
+  const ini = vis.findIndex(r => (r['Idiomas']||'').trim()===titulo);
+  if (ini < 0) return [];
+  const resto = vis.slice(ini+1);
+  const fim = resto.findIndex(r => SECOES.includes((r['Idiomas']||'').trim()));
+  return fim < 0 ? resto : resto.slice(0, fim);
+}
+// Cor, gênero e nota: valor sem linha no bloco entra em "Outros" daquele bloco (nunca vira idioma).
+function somarNaSecao(vis, titulo, rotulo, campo) {
+  rotulo = String(rotulo||'').trim(); if (!rotulo) return;
+  const linhas = linhasDaSecao(vis, titulo);
+  let r = linhas.find(x => chave(x['Idiomas'])===chave(rotulo))
+       || linhas.find(x => chave(x['Idiomas'])==='outros');
+  if (!r) {
+    const ini = vis.findIndex(x => (x['Idiomas']||'').trim()===titulo);
+    if (ini < 0) return;
+    r = {'Idiomas':'Outros'}; vis.splice(ini+1, 0, r);
+  }
+  r[campo] = pi(r[campo]) + 1;
+}
+
+function somarLidos(vis, ano, livros) {
+  const lidos = livros.filter(b => String(b['Título']||'').trim() && chave(b['LIDO'])==='lido');
+  vis.forEach(r => {                       // zera o ano: vale só a contagem abaixo
+    r.Total = pi(r.Total) - pi(r[ano+'_2']);
+    delete r[ano]; delete r[ano+'_1']; delete r[ano+'_2'];
+  });
+  function somar(coluna, rotulo, campo, n) {
+    rotulo = String(rotulo||'').trim(); if (!rotulo || !n) return;
+    let r = vis.find(x => chave(x[coluna])===chave(rotulo));
+    if (!r) { r = {[coluna]: rotulo}; vis.push(r); }
+    r[campo] = pi(r[campo]) + n;
+    if (coluna==='Países') r.Total = pi(r.Total) + n;
+  }
+  lidos.forEach(b => {
+    const sim = col => chave(b[col])==='true' ? 1 : 0;
+    somar('', 'Livros', ano, 1);
+    const min = parseDuracaoParaMinutos(b['Horas']);
+    if (min) {
+      const r = getRow(vis, 'Horas ouvidas');
+      if (r) r[ano] = formatMinutosParaHoraMin(parseDuracaoParaMinutos(r[ano]) + min);
+    }
+    somar('', 'Páginas', ano, pi(b['Páginas']));
+    somar('', 'Autores lidos pela 1º vez', ano, sim('Primeira vez lendo autore'));
+    somar('', 'Protagonistas LGBTQIA+', ano, sim('Protagonista LGBTQ+'));
+    somar('', 'Representatividade etnica/racial', ano, sim('Diversidade etnica/racial'));
+    somar('', '#OwnVoices', ano, sim('#OwnVoices?'));
+    somar('', b['Gênero'], ano, 1);
+    somar('Idiomas', b['Idioma'], ano+'_1', 1);
+    somarNaSecao(vis, 'Cor escritor', chave(b['Cor'])==='asiatico' ? 'Asiáticos' : b['Cor'], ano+'_1');
+    somarNaSecao(vis, 'Gênero escritor', b['Se identifica como...'], ano+'_1');
+    somarNaSecao(vis, 'Notas', String(b['NOTA']||'').replace('.',','), ano+'_1');
+    somar('Países', b['País'], ano+'_2', 1);
+  });
+}
+
+async function juntarAnosSoLidos(vis) {
+  if (!vis.length) return vis;
+  for (const ano of ANOS_SO_LIDOS) {
+    try {
+      const res = await fetch('/vesiuol/data/'+ano+'.csv?v='+Date.now());
+      if (!res.ok) throw new Error('HTTP '+res.status);
+      const texto = (await res.text()).replace(/^\uFEFF/,'');
+      await ensurePapaParse();
+      somarLidos(vis, ano, Papa.parse(texto, {header:true, skipEmptyLines:true}).data);
+    } catch(e) { console.warn('Início: sem dados de '+ano+' —', e.message); }
+  }
+  return vis;
+}
+
 async function init(){
   try {
-    const VIS = await fetchVIS();
+    const VIS = await juntarAnosSoLidos(await fetchVIS());
 
     const livRow   = getRow(VIS, 'Livros');
     const pagRow   = getRow(VIS, 'Páginas');
