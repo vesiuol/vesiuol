@@ -1,3 +1,6 @@
+/* Peso 700 do título de seção (section-h2), para todas as páginas */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap');
+
 :root {
   --white: #ffffff;
   --black: #000000;
@@ -345,3 +348,15 @@ body.cc-open .back-to-top { bottom: 6.4rem; }
 @media (max-width:600px){
   body.cc-open .back-to-top { bottom: 5.6rem; }
                              }
+
+/* Padrão do título principal nas páginas do site (2027-01-01). O blog fica de fora.
+   !important porque o <style> de cada página carrega depois deste arquivo. */
+.hero-title,
+.hero-name,
+.intro-mobile .intro-headline:not(:has(.intro-headline-band)),
+.intro-desktop .intro-headline:not(:has(.intro-headline-band)),
+.intro-headline-band {
+  line-height: 1.5 !important;
+  padding: .14em .28em !important;
+}
+.intro-headline-wrap { margin-bottom: 1.4rem !important; }
