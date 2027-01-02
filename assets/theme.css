@@ -349,15 +349,14 @@ body.cc-open .back-to-top { bottom: 6.4rem; }
   body.cc-open .back-to-top { bottom: 5.6rem; }
                              }
 
-/* Padrão do título principal em todas as páginas, blog incluído (2027-01-01).
+/* Padrão do título principal nas páginas do site (2027-01-01). O blog fica de fora.
    !important porque o <style> de cada página carrega depois deste arquivo. */
 .hero-title,
 .hero-name,
-.intro-headline:not(:has(.intro-headline-band)),
-.sidebar .intro-headline,
+.intro-mobile .intro-headline:not(:has(.intro-headline-band)),
+.intro-desktop .intro-headline:not(:has(.intro-headline-band)),
 .intro-headline-band,
 .h1-wrap h1 {
   line-height: 1.5 !important;
   padding: .14em .28em !important;
 }
-.intro-headline-wrap { margin-bottom: 1.4rem !important; }
