@@ -1,0 +1,17 @@
+name: Preencher retrospectiva
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  preencher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/preencher-retrospectiva.js
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add blog/retrospectiva-2026/index.html
+          git diff --cached --quiet || (git commit -m "Atualiza textos da retrospectiva" && git push)
