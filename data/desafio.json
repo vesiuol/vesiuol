@@ -2425,11 +2425,11 @@
     "capa": "https://m.media-amazon.com/images/I/810tvNNeCwL._SL1500_.jpg",
     "bandeira": "https://static.mundoeducacao.uol.com.br/mundoeducacao/2022/02/1-bandeira-da-espanha.jpg",
     "nota": "",
-    "cor": "",
-    "genero_livro": "",
-    "diversidade_etnica": "",
-    "lgbtq": "",
-    "ownvoices": ""
+    "cor": "Branco",
+    "genero_livro": "Romance",
+    "diversidade_etnica": "Não",
+    "lgbtq": "Sim",
+    "ownvoices": "Não"
   },
   {
     "pais": "Eslováquia",
