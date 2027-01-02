@@ -117,6 +117,36 @@ function buildFooter(footerTemplate, data) {
   return footerTemplate.replace("{{DATA_ATUALIZACAO}}", data);
 }
 
+// ── CSS compartilhado do menu e do rodapé (assets/chrome.css) ──
+// Divide o CSS em blocos de primeiro nível, respeitando chaves aninhadas e comentários.
+function blocosCss(css) {
+  const blocos = [];
+  let inicio = 0, nivel = 0;
+  for (let i = 0; i < css.length; i++) {
+    if (css.startsWith("/*", i)) { const f = css.indexOf("*/", i + 2); i = f < 0 ? css.length : f + 1; }
+    else if (css[i] === "{") nivel++;
+    else if (css[i] === "}" && --nivel === 0) { blocos.push(css.slice(inicio, i + 1)); inicio = i + 1; }
+  }
+  blocos.push(css.slice(inicio));
+  return blocos;
+}
+
+const chaveCss = (b) => b.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "").replace(/;}/g, "}");
+
+// Só age se o chrome.css existir. O link entra antes do <style> da página, então
+// uma regra própria da página continua podendo sobrepor a compartilhada.
+function aplicarChromeCss(html) {
+  const arquivo = path.join(ROOT, "assets/chrome.css");
+  if (!fs.existsSync(arquivo) || !html.includes("<style>")) return html;
+  const comuns = new Set(blocosCss(fs.readFileSync(arquivo, "utf8")).map(chaveCss).filter(Boolean));
+  html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, css) =>
+    "<style>" + blocosCss(css).filter((b) => !comuns.has(chaveCss(b))).join("") + "</style>");
+  if (!html.includes("assets/chrome.css")) {
+    html = html.replace("<style>", '<link rel="stylesheet" href="/vesiuol/assets/chrome.css">\n<style>');
+  }
+  return html;
+}
+
 function injetar(conteudo, marcadorInicio, marcadorFim, novoTrecho) {
   const inicio = conteudo.indexOf(marcadorInicio);
   const fim = conteudo.indexOf(marcadorFim);
@@ -248,6 +278,8 @@ function main() {
       comErro.push(`${page.file}: ${e.message}`);
       continue;
     }
+
+    conteudo = aplicarChromeCss(conteudo);
 
     // Grava primeiro para comparar o conteúdo novo com o último commit.
     fs.writeFileSync(filePath, conteudo, "utf8");
