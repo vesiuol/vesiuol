@@ -360,3 +360,11 @@ body.cc-open .back-to-top { bottom: 6.4rem; }
   line-height: 1.5 !important;
   padding: .14em .28em !important;
 }
+
+/* Cabeçalho de seção igual em todas as páginas (2027-01-02):
+   subtítulo sem maiúsculas e sem linha embaixo. */
+.section-head { border-bottom: none !important; padding-bottom: 0 !important; }
+.section-sub { font-size: .72rem !important; letter-spacing: .04em !important; text-transform: none !important; }
+
+/* Sobre, "Em quem me inspirei": nomes maiores que o texto (2027-01-02). */
+.insp-name { font-size: 1.6rem !important; }
