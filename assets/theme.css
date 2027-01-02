@@ -371,3 +371,9 @@ body.cc-open .back-to-top { bottom: 6.4rem; }
 
 /* Título principal do Início no mesmo peso das outras páginas (2027-01-02). */
 .hero-title { font-weight: 600 !important; }
+
+/* Campo de busca: borda com contraste mínimo em todas as páginas.
+   "body" na frente faz esta regra vencer a cópia que cada página tem no próprio <style>,
+   sem atrapalhar a borda verde do foco. */
+body .search-wrap input { border-color: var(--border-interactive); }
+body .search-wrap input:focus { border-color: var(--green); }
