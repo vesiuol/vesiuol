@@ -32,3 +32,7 @@ nav ul li a:hover { color: var(--green); }
 }
 .nav-submenu li { list-style: none; }
 .nav-submenu li a:hover { background: var(--green); color: var(--white); }
+
+/* Medidas do rodapé, iguais em todas as páginas (2027-01-02).
+   !important porque o <style> de cada página carrega depois deste arquivo. */
+@media (min-width:601px){ footer { padding: 1rem 2rem !important; } }
