@@ -1,5 +1,18 @@
 [
   {
+    "slug": "retrospectiva-2026",
+    "title": "2026 em dados: minha retrospectiva de leitura",
+    "dateISO": "2027-01-02",
+    "tags": [
+      "Retrospectiva anual"
+    ],
+    "extraTags": [
+      "Retrospectiva",
+      "Dados literários"
+    ],
+    "readingTime": 7
+  },
+  {
     "slug": "livros-pelo-mundo-atualizacao-de-jornada",
     "title": "Desafio LPM: atualização de jornada",
     "dateISO": "2026-11-24",
